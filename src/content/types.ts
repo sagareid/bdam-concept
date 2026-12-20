@@ -1,0 +1,19 @@
+export type SectionId =
+  | 'hero' | 'day' | 'problems' | 'evidence' | 'gap'
+  | 'solution' | 'try' | 'benefits' | 'why' | 'cta';
+
+export interface Source { id: number; label: string; url: string; links?: { label: string; url: string }[] }
+export interface Stat { value: number; suffix: string; label: string; attribution: string; sourceId: number }
+export interface Case { brand: string; when?: string; summary: string; sourceId: number; also?: number[] }
+export interface TimelineStep { time: string; minutes: number; lost: boolean; text: string }
+export interface Problem { title: string; description: string; whoItHits: string; whatItCosts: string }
+export interface Tool { name: string; strongAt: string; fallsShort: string }
+export interface OntologyNode { id: string; label: string; definition: string; x: number; y: number; centre?: boolean }
+export interface OntologyEdge { from: string; to: string; label: string }
+export interface OntologyBranch { id: string; title: string; nodes: string[]; body: string }
+export interface Capability { release: 'R1' | 'R2' | 'R3'; title: string; body: string }
+export interface Benefit { metric: string; today: string; proof: string }
+export interface Pillar { title: string; role: string; points: string[] }
+export interface WhyStat { prefix?: string; value: number; suffix: string; label: string }
+export interface Need { need: string; evidence: string }
+export interface PlanStep { day: number; title: string; text: string }

@@ -1,0 +1,61 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, it, expect, afterEach } from 'vitest';
+import { media } from '@/test/setup';
+import { WhyMe } from '../WhyMe';
+
+describe('Why me', () => {
+  afterEach(() => { media.reducedMotion = false; });
+
+  it('uses the new headline and lede', () => {
+    render(<WhyMe />);
+    expect(screen.getByRole('heading', { level: 2, name: "Why I'm the right person to build this." })).toBeInTheDocument();
+    expect(screen.getByText(/I've worked in each of them, and in marketing transformation, which is the blend a platform like this needs\./)).toBeInTheDocument();
+  });
+
+  it('shows four pillars in order, each with a role and three points', () => {
+    render(<WhyMe />);
+    const list = screen.getByRole('list', { name: 'Four pillars' });
+    const cards = within(list).getAllByRole('listitem').filter((li) => li.parentElement === list);
+    expect(cards.map((c) => within(c).getByRole('heading', { level: 3 }).textContent)).toEqual(
+      ['Product management', 'Marketing transformation', 'Data science and AI', 'Engineering'],
+    );
+    for (const c of cards) expect(within(c).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(cards[0]).getByText(/Accenture Strategy & Consulting \(July 2024–present\)/)).toBeInTheDocument();
+    expect(within(cards[2]).getByText(/multimodal search, the core of this concept/)).toBeInTheDocument();
+    expect(within(cards[3]).getByText(/Drishti Works \(Nov 2017–Jan 2021\)/)).toBeInTheDocument();
+  });
+
+  it('shows four results as count-up stats with their caption', () => {
+    render(<WhyMe />);
+    const stats = within(screen.getByRole('list', { name: 'Results' }));
+    for (const v of ['15–20%', '+8%', '+3%', '7 years']) expect(stats.getByText(v, { selector: '.sr-only' })).toBeInTheDocument();
+    expect(stats.getByText(/programmes reaching 1M users/)).toBeInTheDocument();
+    expect(screen.getByText(/Results as reported on projects I led or contributed to\. Champion of the Quarter, Accenture \(2026\)\. MBA \(PGPEM\), IIM Bangalore \(2023–25\)\./)).toBeInTheDocument();
+  });
+
+  it('has the blend callout and no gap or weakness card', () => {
+    render(<WhyMe />);
+    expect(screen.getByText(/I can talk model accuracy with data scientists/)).toBeInTheDocument();
+    expect(screen.queryByText(/The gap, and how I'd close it/)).toBeNull();
+    expect(screen.queryByText(/haven't owned/)).toBeNull();
+  });
+
+  it('the needs matcher reveals evidence on click', async () => {
+    const user = userEvent.setup();
+    render(<WhyMe />);
+    const btn = screen.getByRole('button', { name: /AI-enabled discovery/ });
+    await user.click(btn);
+    expect(btn).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('shows the 90-day plan with titles, caption and full detail', () => {
+    media.reducedMotion = true;
+    render(<WhyMe />);
+    const plan = screen.getByRole('list', { name: 'My first 90 days' });
+    const heads = within(plan).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(heads).toEqual(['Day 30Discover and plan', 'Day 60Validate and pilot', 'Day 90Launch and scale']);
+    expect(within(plan).getByText(/run UAT with business users, respecting their time/)).toBeInTheDocument();
+    expect(screen.getByText('Each release moves ahead only when it meets its agreed metrics and tolerance limits.')).toBeInTheDocument();
+  });
+});

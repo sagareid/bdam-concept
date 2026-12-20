@@ -1,0 +1,107 @@
+/* Design tokens: Hallmark theme "Studio" (deal 2/3), mapped for Tailwind and shadcn/ui.
+   Source of truth: docs/spec/theme.md. Components use only these tokens. */
+
+@theme {
+  --color-paper: oklch(97.2% 0.006 215);
+  --color-paper-2: oklch(94% 0.009 215);
+  --color-paper-3: oklch(90.5% 0.011 215);
+  --color-paper-hi: oklch(99% 0.004 215);
+  --color-ink: oklch(16% 0.032 250);
+  --color-ink-2: oklch(34% 0.022 245);
+  --color-muted: oklch(49% 0.018 240);
+  --color-rule: oklch(84% 0.010 225);
+  --color-accent: oklch(68% 0.172 50);
+  --color-accent-ink: oklch(16% 0.032 250);
+  --color-focus: oklch(52% 0.15 48);
+  --color-dot: color-mix(in oklab, var(--color-ink) 20%, transparent);
+  --color-mark: color-mix(in oklab, var(--color-ink) 72%, transparent);
+
+  /* Status: the demo's three states. Text label always accompanies colour. */
+  --color-cleared: oklch(50% 0.12 150);
+  --color-on-cleared: oklch(99% 0.004 215);
+  --color-blocked: oklch(52% 0.19 27);
+  --color-on-blocked: oklch(99% 0.004 215);
+  --color-review: oklch(62% 0.14 70);
+  --color-on-review: oklch(16% 0.032 250);
+
+  /* Ink band: stays dark in both modes. */
+  --color-band: oklch(16% 0.032 250);
+  --color-on-band: oklch(97.2% 0.006 215);
+  --color-on-band-muted: oklch(78% 0.012 225);
+
+  --font-display: "Hedvig Letters Serif", ui-serif, Georgia, serif;
+  --font-body: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 3px;
+}
+
+:root {
+  color-scheme: light;
+  /* Demo garment art: a fixed studio look, the same in light and dark mode. */
+  --garment-black: oklch(23% 0.012 250);
+  --garment-light: oklch(96% 0.004 90);
+  --garment-mid: oklch(60% 0.03 235);
+  --garment-line: oklch(28% 0.012 250);
+  --garment-field-1: oklch(91% 0.006 80);
+  --garment-field-2: oklch(87% 0.008 70);
+  --garment-field-3: oklch(83% 0.01 60);
+  --garment-glow: oklch(98.5% 0.004 90);
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1200px; --gutter: 64px; --gap-columns: 32px; --section-gap: 120px;
+  --rule-hair: 1px;
+  --tracking-display: -0.022em; --display-weight: 400;
+  --shadow-sheet: 1px 2px 0 color-mix(in oklab, var(--color-ink) 7%, transparent), 10px 18px 36px -14px color-mix(in oklab, var(--color-ink) 32%, transparent);
+
+  /* shadcn/ui mapping */
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-hi);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-hi);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-accent);
+  --primary-foreground: var(--color-accent-ink);
+  --secondary: var(--color-paper-2);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-paper-2);
+  --muted-foreground: var(--color-muted);
+  --accent: var(--color-paper-3);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-blocked);
+  --border: var(--color-rule);
+  --input: var(--color-rule);
+  --ring: var(--color-focus);
+  --radius: 3px;
+}
+
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 72px; --gap-columns: 16px; } }
+
+/* Dark mode: derived from Studio (the theme ships light only); same hues, inverted lightness. */
+.dark {
+  color-scheme: dark;
+  --color-paper: oklch(17% 0.02 250);
+  --color-paper-2: oklch(21.5% 0.022 250);
+  --color-paper-3: oklch(25% 0.022 250);
+  --color-paper-hi: oklch(20% 0.022 250);
+  --color-ink: oklch(95% 0.006 215);
+  --color-ink-2: oklch(84% 0.01 220);
+  --color-muted: oklch(72% 0.014 225);
+  --color-rule: oklch(32% 0.018 245);
+  --color-accent: oklch(68% 0.172 50);
+  --color-accent-ink: oklch(16% 0.032 250);
+  --color-focus: oklch(74% 0.15 50);
+  --color-cleared: oklch(70% 0.13 150);
+  --color-on-cleared: oklch(16% 0.032 250);
+  --color-blocked: oklch(70% 0.15 25);
+  --color-on-blocked: oklch(16% 0.032 250);
+  --color-review: oklch(70% 0.14 72);
+  --color-on-review: oklch(16% 0.032 250);
+  --color-band: oklch(12% 0.02 250);
+}
