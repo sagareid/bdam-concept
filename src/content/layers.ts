@@ -22,7 +22,7 @@ export const layers: Layer[] = [
   },
   {
     id: 2, title: 'Agent orchestration', short: 'Routes requests and events to the right agent.', does: 'Routes requests and events to the right agent; manages state, retries and cost limits.',
-    components: ['Hyland Enterprise Agent Mesh or an in-house orchestrator (decision at Day 60)', 'Events from the source systems'],
+    components: ['Hyland Enterprise Agent Mesh or an in-house orchestrator (decision at Day 60; see the legend below the stack)', 'Events from the source systems'],
     actions: ['Start the rights-expiry workflow when a contract ends', 'Send a search to the discovery agent'],
     owner: 'bDAM with Technology', release: 'R1 (one workflow)',
   },
@@ -109,3 +109,27 @@ export const traces: Trace[] = [
 ];
 
 export const ontologyHeading = 'Inside layer 5: everything an asset is linked to.';
+
+/** Legend for layer 2: the two ways to run the agents, decided at Day 60. Hyland facts from source 11. */
+export const orchestrationLegend = {
+  title: 'Legend: who runs the agents',
+  intro: 'Orchestration is the traffic control for agents: it decides which agent handles a request or event, passes context between them, retries what fails and keeps each one inside its limits. Layer 2 can be run two ways.',
+  options: [
+    {
+      name: 'Hyland Enterprise Agent Mesh',
+      note: 'Generally available since June 2026',
+      what: 'Hyland’s managed layer for running AI agents. It routes work between agents and gives each one a registered identity, capabilities and guardrails, with oversight in one place.',
+      fits: 'Native to Nuxeo and the Enterprise Context Engine, so agents work with Nuxeo permissions and the ontology without copying content out.',
+      tradeoff: 'Ties orchestration to one vendor’s roadmap and pricing, and the product is new, so it is piloted before anything depends on it.',
+    },
+    {
+      name: 'In-house orchestrator',
+      note: 'Built and run by the team',
+      what: 'An orchestration service the team builds, calling Hyland, DocuSign, Snowflake and the CDN through their APIs and MCP servers.',
+      fits: 'Full control over workflows, models and cost, and it treats systems outside Hyland on equal terms.',
+      tradeoff: 'The team owns routing, retries, state, audit and agent governance itself, which is more to build and maintain.',
+    },
+  ],
+  decision: 'Decided at Day 60 feasibility with engineering and data science. Either way, the policy layer and the ontology stay the same, so the choice can change later without redoing them.',
+  sourceId: 11,
+};

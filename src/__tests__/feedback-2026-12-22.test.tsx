@@ -83,3 +83,15 @@ describe('copy: CDN only, no assumed customer stack', () => {
     expect(a.textContent).toContain('CDN');
   });
 });
+
+describe('orchestration legend', () => {
+  it('explains Agent Mesh and an in-house orchestrator side by side, with the Day 60 decision and a source', () => {
+    render(<Layer />);
+    const legend = screen.getByRole('region', { name: 'Legend: who runs the agents' });
+    expect(legend).toHaveTextContent('Hyland Enterprise Agent Mesh');
+    expect(legend).toHaveTextContent('In-house orchestrator');
+    for (const h of ['What it is', 'Why it fits', 'Trade-off']) expect(legend.textContent!.split(h).length - 1).toBe(2);
+    expect(legend).toHaveTextContent('Day 60');
+    expect(legend.querySelector('a[href="#source-11"]')).not.toBeNull();
+  });
+});
