@@ -29,4 +29,22 @@ describe('Day in the life timeline', () => {
     expect(steps[0]).toHaveAttribute('data-active', 'true');
     expect(steps[5]).toHaveAttribute('data-active', 'false');
   });
+
+  it('uses the brief copy for steps, the alert card and the caption', () => {
+    media.reducedMotion = true;
+    render(<DayInLife />);
+    expect(screen.getByText('Searches the DAM by style code and colour. 50+ files, three folders called “Final”, none with the 16:9 crop.')).toBeInTheDocument();
+    expect(screen.getByText('Messages the studio producer on Slack; waits for confirmation of the approved master.')).toBeInTheDocument();
+    const card = screen.getByRole('heading', { name: 'Three weeks later' }).closest('article')!;
+    expect(card).toHaveClass('card-alert');
+    expect(card).toHaveTextContent(/^Three weeks laterThe DAM’s expiry workflow flagged that a run ambassador’s contract had ended\. But nothing reached Scene7 or the CDN/);
+    expect(screen.getByText('Composite persona built from published industry research and practitioner accounts.')).toBeInTheDocument();
+  });
+
+  it('stacked bar marks lost segments in red', () => {
+    media.reducedMotion = true;
+    const { container } = render(<DayInLife />);
+    const segs = [...container.querySelectorAll('[data-segment]')];
+    expect(segs.map((s) => s.getAttribute('data-lost'))).toEqual(['false', 'true', 'false', 'true', 'false', 'false']);
+  });
 });

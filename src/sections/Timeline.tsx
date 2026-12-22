@@ -24,18 +24,20 @@ export function Timeline() {
   return (
     <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
       {/* Clock: a slim sticky bar on small screens, a sticky side panel on large ones. */}
-      <div className="sticky top-16 z-10 -mx-[var(--gutter)] border-b border-rule bg-paper/95 px-[var(--gutter)] py-3 backdrop-blur-sm lg:order-2 lg:top-28 lg:mx-0 lg:self-start lg:border lg:bg-paper-hi lg:p-8 lg:backdrop-blur-none">
+      <div className="sticky top-16 z-10 -mx-[var(--gutter)] border-b border-mist bg-paper/95 px-[var(--gutter)] py-3 backdrop-blur-sm lg:order-2 lg:top-28 lg:mx-0 lg:self-start lg:border lg:rounded-[var(--radius-card)] lg:bg-panel lg:p-8 lg:backdrop-blur-none">
         <div className="flex items-baseline justify-between gap-4 lg:block">
           <p className="label">Time on this request</p>
-          <p className="num font-display text-3xl text-ink lg:mt-2 lg:text-7xl" aria-live="polite">
+          <p className="num font-display text-3xl font-bold text-ink lg:mt-2 lg:text-7xl" aria-live="polite">
             {elapsed} min
           </p>
         </div>
-        <div className="mt-2 flex h-2 w-full overflow-hidden bg-paper-3 lg:mt-6 lg:h-3" role="img" aria-label={`${elapsed} minutes so far, ${lost} lost`}>
+        <div className="mt-2 flex h-2 w-full overflow-hidden rounded-full bg-mist lg:mt-6 lg:h-3" role="img" aria-label={`${elapsed} minutes so far, ${lost} lost`}>
           {shown.map((s) => (
             <span
               key={s.time}
-              className={cn('h-full border-r border-paper-hi', s.lost ? 'bg-blocked' : 'bg-ink')}
+              data-segment
+              data-lost={s.lost}
+              className={cn('h-full border-r border-panel', s.lost ? 'bg-blocked' : 'bg-ink')}
               style={{ width: `${(s.minutes / total) * 100}%` }}
             />
           ))}
@@ -57,7 +59,7 @@ export function Timeline() {
               className={cn('grid grid-cols-[4.5rem_minmax(0,1fr)] gap-4 py-6 transition-opacity duration-300', on ? 'opacity-100' : 'opacity-40')}
             >
               <div>
-                <p className="num font-display text-xl text-ink">{s.time}</p>
+                <p className="num font-display text-xl font-semibold text-ink">{s.time}</p>
                 <p className={cn('label mt-1', s.lost && 'text-blocked')}>{s.minutes} min{s.lost ? ' lost' : ''}</p>
               </div>
               <p className="text-ink-2">{s.text}</p>

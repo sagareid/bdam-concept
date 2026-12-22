@@ -11,22 +11,22 @@ export function DayInLife() {
 
       <div role="group" aria-label="Morning in numbers" className="set mt-16 grid gap-0 sm:grid-cols-3">
         <div className="py-6 sm:border-r sm:pr-6">
-          <CountUp value={total} suffix=" min" className="font-display text-5xl text-ink" />
+          <CountUp value={total} suffix=" min" className="font-display text-5xl font-bold text-ink" />
           <p className="label mt-2">Total</p>
         </div>
         <div className="py-6 sm:border-r sm:px-6">
-          <CountUp value={lost} suffix=" min" className="font-display text-5xl text-blocked" />
+          <CountUp value={lost} suffix=" min" className="stat-num text-5xl" />
           <p className="label mt-2">Lost</p>
         </div>
         <div className="py-6 sm:pl-6">
-          <p className="font-display text-5xl text-ink">~{idealMinutes} min</p>
+          <p className="font-display text-5xl font-bold text-ink">~{idealMinutes} min</p>
           <p className="label mt-2">If the DAM knew what was final and cleared</p>
         </div>
       </div>
 
-      <article className="mt-12 border-2 border-blocked bg-paper-hi p-6 md:p-10">
+      <article className="card card-alert mt-12 max-w-3xl border-2 p-6 md:p-10">
         <h3 className="h-title">{threeWeeksLater.title}</h3>
-        <p className="prose-measure mt-3 text-ink-2">{threeWeeksLater.body}</p>
+        <p className="prose-measure mt-3 text-ink">{threeWeeksLater.body}</p>
       </article>
       <p className="label mt-4">{personaCaption}</p>
     </Section>
