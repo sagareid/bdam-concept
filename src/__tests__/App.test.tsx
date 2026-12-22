@@ -5,10 +5,15 @@ import App from '../App';
 describe('App', () => {
   afterEach(() => window.history.replaceState(null, '', '/'));
 
-  it('sections render in spec order', () => {
+  // Re-enabled in Task 13 once law and q1 sections exist.
+  it.todo('sections render in brief order: hero, day, problems, evidence, law, gap, layer, q1, try, benefits, why, talk');
+
+  it('footer carries both disclaimers and 14 numbered sources', () => {
     const { container } = render(<App />);
-    const ids = [...container.querySelectorAll('main section[id]')].map((s) => s.id);
-    expect(ids).toEqual(['hero', 'day', 'problems', 'evidence', 'gap', 'solution', 'try', 'benefits', 'why', 'cta']);
+    const foot = container.querySelector('footer')!;
+    expect(foot.textContent).toContain('Not affiliated with or endorsed by any company. Personas and demo data are synthetic.');
+    expect(foot.textContent).toContain('Built with AI-assisted tools. The analysis, prioritisation and product decisions are my own.');
+    expect(foot.querySelectorAll('ol > li')).toHaveLength(14);
   });
 
   it('?view=summary renders summary', () => {

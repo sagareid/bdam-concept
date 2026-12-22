@@ -4,7 +4,7 @@ import { sources } from './sources';
 import { stats } from './stats';
 import { cases } from './cases';
 import { timeline, timelineTotals } from './timeline';
-import { headlines } from './headlines';
+import { headlines, nav } from './headlines';
 import { contact, DISCLAIMER } from './contact';
 
 const sourceIds = new Set(sources.map((s) => s.id));
@@ -19,15 +19,20 @@ describe('content', () => {
     }
   });
 
-  it('lists the 11 spec sources in order, plus the Rainbow Shops update', () => {
-    expect(sources.map((s) => s.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  it("lists the brief's 14 sources, numbered 1 to 14", () => {
+    expect(sources.map((s) => s.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    expect(sources[0].label).toMatch(/^Canto/);
+    expect(sources[13].label).toMatch(/^Vendor product pages/);
   });
 
-  it('the Rainbow Shops card cites a source that reports the brand position', () => {
-    const rainbow = cases.find((c) => c.brand === 'Rainbow Shops')!;
-    const cited = [rainbow.sourceId, ...(rainbow.also ?? [])].map((id) => sources.find((s) => s.id === id)!.label);
-    expect(cited.some((l) => /Fashion Law/.test(l))).toBe(true);
-    expect(rainbow.summary).not.toMatch(/case continues/);
+  it('the Rainbow Shops source also links the brand position', () => {
+    const s8 = sources.find((s) => s.id === 8)!;
+    expect(s8.also?.some((a) => /Fashion Law/.test(a.label))).toBe(true);
+  });
+
+  it('nav matches the brief', () => {
+    expect(nav.map((n) => n.label)).toEqual(['The problem', 'Evidence', 'The gap', 'The layer', 'Q1 plan', 'Try it', 'Why me']);
+    expect(nav.map((n) => n.id)).toEqual(['day', 'evidence', 'gap', 'layer', 'q1', 'try', 'why']);
   });
 
   it('timeline totals match spec', () => {
@@ -37,13 +42,13 @@ describe('content', () => {
 
   it('every headline is a full sentence', () => {
     for (const [id, h] of Object.entries(headlines)) {
-      expect(h, id).toMatch(/^[A-Z].*[.?]['"’]?$/);
+      expect(h, id).toMatch(/^[A-Z0-9].*[.?]['"’]?$/);
     }
   });
 
   it('names no company: the page is a concept for a job application', () => {
     expect(JSON.stringify(content)).not.toMatch(/lulu/i);
-    expect(DISCLAIMER).toBe('Independent concept by Sagar Eidnani, built for a job application. Not affiliated with or endorsed by any company. All personas and data are synthetic.');
+    expect(DISCLAIMER).toBe('Independent concept by Sagar Eidnani. Not affiliated with or endorsed by any company. Personas and demo data are synthetic. Platform capabilities are based on public vendor information; integration details are design assumptions to validate with Technology.');
   });
 
   it('no placeholders remain', () => {

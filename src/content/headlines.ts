@@ -1,16 +1,18 @@
 import type { SectionId } from './types';
 
 export const headlines: Record<SectionId, string> = {
-  hero: "Find the right asset. Know you're allowed to use it.",
+  hero: 'Find the right asset. Know you’re allowed to use it.',
   day: 'A routine image request takes 2.5 hours instead of 10 minutes.',
   problems: 'Five problems, and every one is a missing link between systems.',
-  evidence: "It isn't one company's problem. The industry data points the same way.",
+  evidence: 'It isn’t one company’s problem. The industry data points the same way.',
+  law: '2 August 2026.',
   gap: 'Good tools exist, but each one sees only its own system.',
-  solution: "An ontology that makes the DAM answer 'Can I use this?'",
+  layer: 'The North Star: an agentic layer where people ask and agents do the work, with approval where it matters.',
+  q1: 'What I’d ship in my first quarter, on Nuxeo as it is today.',
   try: 'Try it: ask the DAM.',
   benefits: 'Benefits, measured on the metrics the role already owns.',
-  why: "Why I'm the right person to build this.",
-  cta: "Let's talk about bDAM.",
+  why: 'Why I’m the right person to build this.',
+  talk: 'Let’s talk about bDAM.',
 };
 
 export const evidenceSubhead = 'Rights failures are being caught by outsiders, and AI is making them worse.';
@@ -21,11 +23,14 @@ export const hero = {
   tags: ['Rights and AI provenance', 'Findability', 'Brand score', 'Creative intelligence'],
 };
 
-export const nav = [
-  { id: 'problems', label: 'The problem' },
+export const nav: { id: SectionId; label: string }[] = [
+  { id: 'day', label: 'The problem' },
   { id: 'evidence', label: 'Evidence' },
   { id: 'gap', label: 'The gap' },
-  { id: 'solution', label: 'Solution' },
+  { id: 'layer', label: 'The layer' },
+  { id: 'q1', label: 'Q1 plan' },
   { id: 'try', label: 'Try it' },
   { id: 'why', label: 'Why me' },
-] as const;
+];
+
+export const navName = 'Sagar Eidnani · bDAM concept';

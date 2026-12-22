@@ -9,10 +9,16 @@ describe('Nav', () => {
     expect(screen.getByRole('link', { name: 'Evidence' })).not.toHaveAttribute('aria-current');
   });
 
+  it('shows the name and concept label', () => {
+    render(<Nav active={null} />);
+    expect(screen.getByRole('link', { name: 'Sagar Eidnani · bDAM concept' })).toHaveAttribute('href', '#top');
+  });
+
   it('links to each section anchor and to the contact band', () => {
     render(<Nav active={null} />);
     expect(screen.getByRole('link', { name: 'Try it' })).toHaveAttribute('href', '#try');
-    expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '#cta');
+    expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '#talk');
+    expect(screen.getByRole('link', { name: 'Q1 plan' })).toHaveAttribute('href', '#q1');
   });
 });
 

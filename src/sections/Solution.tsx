@@ -5,7 +5,7 @@ import { ArchitectureStack } from './ArchitectureStack';
 
 export function Solution() {
   return (
-    <Section id="solution" band="paper" headline={headlines.solution} intro={solutionIntro}>
+    <Section id="layer" band="paper" headline={headlines.layer} intro={solutionIntro}>
       <OntologyDiagram />
       <p className="label mt-4 max-w-[68ch]">{ontologyCaption}</p>
 

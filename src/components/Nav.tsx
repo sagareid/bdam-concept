@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { nav } from '@/content';
+import { nav, navName } from '@/content';
 import { ThemeToggle } from './ThemeToggle';
 import { cn } from '@/lib/utils';
 
@@ -20,10 +20,7 @@ export function Nav({ active }: { active: string | null }) {
       )}
     >
       <nav aria-label="Sections" className="container-page flex h-16 items-center gap-6">
-        <a href="#top" className="flex flex-col leading-tight no-underline">
-          <span className="font-display text-lg text-ink">Sagar Eidnani</span>
-          <span className="text-xs text-muted">bDAM concept</span>
-        </a>
+        <a href="#top" className="font-display text-base font-semibold text-ink no-underline">{navName}</a>
         <ul className="ml-auto hidden items-center gap-5 lg:flex">
           {nav.map((item) => (
             <li key={item.id}>
@@ -41,7 +38,7 @@ export function Nav({ active }: { active: string | null }) {
           ))}
         </ul>
         <ThemeToggle className="ml-auto hidden sm:inline-flex lg:ml-0" />
-        <a href="#cta" className="btn btn-primary ml-auto sm:ml-0">Get in touch</a>
+        <a href="#talk" className="btn btn-primary ml-auto min-h-10 sm:ml-0">Get in touch</a>
       </nav>
     </header>
   );

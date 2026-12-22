@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="border-t border-mist bg-paper py-16">
       <div className="container-page grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="space-y-4 text-sm text-ink-2">
-          <p className="font-display text-2xl text-ink">Sagar Eidnani</p>
+          <p className="font-display text-2xl font-semibold text-ink">Sagar Eidnani</p>
           <p>{DISCLAIMER}</p>
           <p>{AI_NOTE}</p>
           <div className="flex flex-wrap items-center gap-4">
@@ -31,7 +31,14 @@ export function Footer() {
                     ))}
                   </>
                 ) : (
-                  <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-rule underline-offset-4 hover:decoration-accent">{s.label}</a>
+                  <>
+                    <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-rule underline-offset-4 hover:decoration-accent">{s.label}</a>
+                    {s.also?.map((a) => (
+                      <span key={a.url}>
+                        {a.prefix} (<a href={a.url} target="_blank" rel="noreferrer" className="underline decoration-rule underline-offset-4 hover:decoration-accent">{a.label}</a>)
+                      </span>
+                    ))}
+                  </>
                 )}
               </li>
             ))}

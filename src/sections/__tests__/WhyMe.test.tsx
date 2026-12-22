@@ -9,7 +9,7 @@ describe('Why me', () => {
 
   it('uses the new headline and lede', () => {
     render(<WhyMe />);
-    expect(screen.getByRole('heading', { level: 2, name: "Why I'm the right person to build this." })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Why I’m the right person to build this.' })).toBeInTheDocument();
     expect(screen.getByText(/I've worked in each of them, and in marketing transformation, which is the blend a platform like this needs\./)).toBeInTheDocument();
   });
 
