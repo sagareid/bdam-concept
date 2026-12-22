@@ -12,7 +12,7 @@ const shapes: Record<DemoAsset['garment'], string> = {
 
 const fields = ['var(--garment-field-1)', 'var(--garment-field-2)', 'var(--garment-field-3)'];
 
-export function GarmentArt({ asset, index = 0 }: { asset: DemoAsset; index?: number }) {
+export function GarmentArt({ asset, index = 0 }: { asset: Pick<DemoAsset, 'garment' | 'colour'>; index?: number }) {
   const fill = asset.colour === 'black' ? 'var(--garment-black)' : asset.colour === 'light' ? 'var(--garment-light)' : 'var(--garment-mid)';
   return (
     <svg viewBox="0 0 100 100" className="block aspect-[4/5] h-auto w-full" aria-hidden="true" preserveAspectRatio="xMidYMid slice">

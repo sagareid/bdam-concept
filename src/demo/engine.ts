@@ -1,7 +1,10 @@
 import { assets } from './assets';
 
 export type Status = 'cleared' | 'blocked' | 'review';
-export type ChipId = 'legging-de' | 'run-apac' | 'genai';
+/** Requests that run a rights-aware search. */
+export type ChipId = 'legging-de' | 'genai';
+/** Every request chip in the demo: two searches and two workflows. */
+export type RequestId = ChipId | 'expire' | 'sharepoint';
 export type Garment = 'legging' | 'jacket' | 'bra' | 'short' | 'tee' | 'hoodie';
 
 export interface Contract { markets: string[]; channels: string[]; expires: string; aiEditsAllowed: boolean }
@@ -40,16 +43,6 @@ export const chips: Chip[] = [
     ],
   },
   {
-    id: 'run-apac', label: 'Outdoor running shots for paid social in APAC',
-    context: { market: 'APAC', channel: 'Paid social', date: '2026-12-20' },
-    reads: [
-      { label: 'Product', value: 'Running, shot outdoors' },
-      { label: 'Market', value: 'APAC' },
-      { label: 'Channel', value: 'Paid social' },
-      { label: 'Use date', value: '20 Dec 2026, today' },
-    ],
-  },
-  {
     id: 'genai', label: 'Assets edited with generative AI',
     context: { market: 'EMEA', channel: 'Web', date: '2026-12-20' },
     reads: [
@@ -60,6 +53,15 @@ export const chips: Chip[] = [
     ],
   },
 ];
+
+export const requestChips: { id: RequestId; label: string }[] = [
+  { id: 'legging-de', label: chips[0].label },
+  { id: 'genai', label: chips[1].label },
+  { id: 'expire', label: 'Contract expires tomorrow' },
+  { id: 'sharepoint', label: 'Brand assets found on SharePoint' },
+];
+
+export { expiryAssets, expiryPolicy, expiryTalent, sharepointFiles, type SharePointFile } from './workflows';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export function shortDate(iso: string): string {

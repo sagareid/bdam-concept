@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Section } from '@/components/Section';
 import { Switch } from '@/components/ui/switch';
-import { chips, quadrant, searchAssets, summarise, type ChipId } from '@/demo/engine';
+import { chips, quadrant, requestChips, searchAssets, summarise, type ChipId, type RequestId } from '@/demo/engine';
 import { headlines } from '@/content';
 import { AssetTile } from './AssetTile';
 import { AssetMatrix } from './AssetMatrix';
 import { AssetDetails } from './AssetDetails';
 import { StatusBadge } from './StatusBadge';
+import { ExpiryView } from './ExpiryView';
+import { SharePointView } from './SharePointView';
 
 const legend = [
   { status: 'cleared', text: 'Contract and AI rules pass. Ready to use.' },
@@ -15,6 +17,8 @@ const legend = [
 ] as const;
 
 export function TryIt() {
+  const [request, setRequest] = useState<RequestId>('legging-de');
+  // The last search chip stays loaded so switching to a workflow and back keeps its results.
   const [chipId, setChipId] = useState<ChipId>('legging-de');
   const [plain, setPlain] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
@@ -30,28 +34,31 @@ export function TryIt() {
       id="try"
       band="ink"
       headline={headlines.try}
-      intro="Pick a request. The search reads it, finds matching assets, then checks each one against its talent contract and AI-edit rules before showing you anything."
+      intro="Pick a request. The layer checks every asset’s contract, market, channel and AI edits before it answers."
     >
       <p className="tag mt-6">Synthetic demo data</p>
 
       <div className="sheet mt-8 text-ink">
         <div className="flex items-center justify-between border-b border-rule px-5 py-3">
-          <p className="font-medium">bDAM search</p>
+          <p className="font-semibold">bDAM</p>
           <p className="label">Rights-aware</p>
         </div>
         <div className="space-y-6 p-5">
           <div className="space-y-3">
-            <div className="flex min-h-12 items-center gap-3 rounded-[3px] border border-muted bg-paper px-4">
+            <div className="flex min-h-12 items-center gap-3 rounded-full border border-mist bg-paper px-5">
               <span className="label">Request</span>
-              <span className="truncate text-ink">{chip.label}</span>
+              <span className="truncate text-ink">{requestChips.find((c) => c.id === request)!.label}</span>
             </div>
             <div className="flex flex-wrap gap-2" aria-label="Suggested requests" role="group">
-              {chips.map((c) => (
+              {requestChips.map((c) => (
                 <button
                   key={c.id}
                   type="button"
-                  aria-pressed={c.id === chipId}
-                  onClick={() => { setChipId(c.id); setPicked(null); }}
+                  aria-pressed={c.id === request}
+                  onClick={() => {
+                    setRequest(c.id);
+                    if (c.id === 'legging-de' || c.id === 'genai') { setChipId(c.id); setPicked(null); }
+                  }}
                   className="btn min-h-10 whitespace-normal border-ink text-left text-sm text-ink aria-pressed:bg-ink aria-pressed:text-paper"
                 >
                   {c.label}
@@ -60,7 +67,9 @@ export function TryIt() {
             </div>
           </div>
 
-          <ol aria-label="How the search worked" className="grid gap-px overflow-hidden rounded-[3px] border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          {request === 'expire' ? <ExpiryView /> : request === 'sharepoint' ? <SharePointView /> : (
+          <div className="space-y-6">
+          <ol aria-label="How the search worked" className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-mist bg-mist sm:grid-cols-2 lg:grid-cols-4">
             <li className="bg-paper p-4">
               <p className="label">Step 1</p>
               <p className="mt-1 font-medium">Read your request</p>
@@ -144,6 +153,8 @@ export function TryIt() {
             </figure>
             {selected && <AssetDetails result={selected} context={chip.context} hidden={!plain && selected.status === 'blocked'} />}
           </div>
+          </div>
+          )}
         </div>
       </div>
     </Section>

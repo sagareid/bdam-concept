@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { evaluateRights, searchAssets, chips, type DemoAsset } from './engine';
+import { evaluateRights, searchAssets, chips, requestChips, expiryAssets, expiryPolicy, sharepointFiles, type DemoAsset } from './engine';
+import { assets } from './assets';
 
 const ctx = { market: 'EMEA', channel: 'Instagram', date: '2027-01-20' };
 
@@ -83,12 +84,36 @@ describe('searchAssets', () => {
     expect(new Set(all.map((r) => r.status))).toEqual(new Set(['cleared', 'blocked', 'review']));
   });
 
-  it('the three chips use the spec labels', () => {
-    expect(chips.map((c) => c.label)).toEqual([
+  it('the four request chips use the brief labels; two of them are searches', () => {
+    expect(requestChips.map((c) => c.label)).toEqual([
       'Black high-rise legging, Germany, Instagram, next month',
-      'Outdoor running shots for paid social in APAC',
       'Assets edited with generative AI',
+      'Contract expires tomorrow',
+      'Brand assets found on SharePoint',
     ]);
+    expect(chips.map((c) => c.id)).toEqual(['legging-de', 'genai']);
+  });
+
+  it('the generative AI chip returns only assets with an AI edit', () => {
+    expect(searchAssets('genai', { plain: true }).every((r) => r.aiEdit !== null)).toBe(true);
+  });
+
+  it('a contract expiring tomorrow affects three assets, one with an ambiguous term for review', () => {
+    expect(expiryAssets).toHaveLength(3);
+    expect(expiryAssets.filter((a) => a.status === 'review')).toHaveLength(1);
+    expect(expiryAssets.every((a) => a.talent?.name === 'Talent J')).toBe(true);
+    expect(expiryPolicy).toBe('Hard expiry, pre-approved by Legal');
+  });
+
+  it('five SharePoint files are not governed, each with pre-filled metadata', () => {
+    expect(sharepointFiles).toHaveLength(5);
+    for (const f of sharepointFiles) expect(Object.keys(f.suggested)).toEqual(['Product', 'Colorway', 'Campaign', 'Talent', 'Rights']);
+  });
+
+  it('about 20 synthetic items in all', () => {
+    const n = assets.length + expiryAssets.length + sharepointFiles.length;
+    expect(n).toBeGreaterThanOrEqual(18);
+    expect(n).toBeLessThanOrEqual(22);
   });
 });
 
@@ -148,7 +173,7 @@ describe('the brand fit × performance matrix', () => {
     expect(quadrant(get('L1'))).toBe('scale');
     expect(quadrant(get('L7'))).toBe('rework');
     expect(quadrant(get('G3'))).toBe('investigate');
-    expect(quadrant(get('R6'))).toBe('retire');
+    expect(quadrant(get('R5'))).toBe('retire');
   });
 
   it('advice puts rights before performance', () => {
