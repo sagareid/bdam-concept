@@ -39,8 +39,8 @@ export function WhyMe() {
 
       <ul aria-label="Results" className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-mist bg-mist sm:grid-cols-2 lg:grid-cols-4">
         {whyStats.map((st) => (
-          <li key={st.label} className="flex flex-col gap-2 bg-panel p-5">
-            <CountUp value={st.value} prefix={st.prefix} suffix={st.suffix} className="stat-num text-[clamp(2rem,2vw+1.25rem,2.75rem)]" />
+          <li key={st.label} className="flex flex-col gap-2 bg-stone p-5">
+            <CountUp value={st.value} from={st.from} prefix={st.prefix} suffix={st.suffix} className="stat-num text-[clamp(2rem,2vw+1.25rem,2.75rem)]" />
             <span className="text-sm text-ink">{st.label}</span>
           </li>
         ))}

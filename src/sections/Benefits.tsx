@@ -31,7 +31,7 @@ export function Benefits() {
           <li key={g.metric} className={i === 0 ? 'card card-alert flex flex-col gap-2 p-6' : 'card flex flex-col gap-2 p-6'}>
             <h4 className="font-display text-xl font-semibold text-ink">{g.metric}</h4>
             <p className="text-ink">{g.what}</p>
-            <p className={i === 0 ? 'mt-auto pt-2 font-semibold text-accent' : 'mt-auto pt-2 font-semibold text-ink'}>{g.target}</p>
+            <p className={i === 0 ? 'mt-auto border-l-2 border-accent pl-3 font-semibold text-ink' : 'mt-auto pl-3.5 font-semibold text-ink'}>{g.target}</p>
           </li>
         ))}
       </ul>

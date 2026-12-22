@@ -2,7 +2,7 @@ import { traces, type TraceId } from '@/content';
 import { cn } from '@/lib/utils';
 
 /** Four workflows; choosing one lights its layers in the stack and lists the steps. */
-export function TraceWorkflow({ selected, onSelect }: { selected: TraceId | null; onSelect: (id: TraceId) => void }) {
+export function TraceWorkflow({ selected, shown, onSelect }: { selected: TraceId | null; shown: number; onSelect: (id: TraceId) => void }) {
   const trace = traces.find((t) => t.id === selected) ?? null;
   return (
     <div>
@@ -26,8 +26,8 @@ export function TraceWorkflow({ selected, onSelect }: { selected: TraceId | null
       <ol aria-label="Workflow steps" aria-live="polite" className="mt-6 grid gap-3">
         {trace ? (
           trace.steps.map((s, k) => (
-            <li key={k} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3 text-sm text-ink">
-              <span className="grid size-6 place-items-center rounded-full bg-accent text-xs font-semibold text-white" aria-hidden="true">{k + 1}</span>
+            <li key={k} data-on={k < shown} className={cn('grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3 text-sm transition-opacity duration-300', k < shown ? 'text-ink opacity-100' : 'text-graphite opacity-40')}>
+              <span className={cn('grid size-6 place-items-center rounded-full text-xs font-semibold', k < shown ? 'bg-accent text-white' : 'border border-mist text-graphite')} aria-hidden="true">{k + 1}</span>
               <span>{s.text}<span className="text-graphite"> · layer {s.layer}</span></span>
             </li>
           ))

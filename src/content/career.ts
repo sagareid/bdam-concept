@@ -42,7 +42,7 @@ export const pillars: Pillar[] = [
 ];
 
 export const whyStats: WhyStat[] = [
-  { prefix: '15–', value: 20, suffix: '%', label: 'time saved reported by users of the GenAI market research pilot' },
+  { prefix: '15–', from: 15, value: 20, suffix: '%', label: 'time saved reported by users of the GenAI market research pilot' },
   { prefix: '+', value: 8, suffix: '%', label: 'conversions from the CRM campaign strategy (programmes reaching 1M users)' },
   { prefix: '+', value: 3, suffix: '%', label: 'customer reactivation' },
   { value: 7, suffix: ' years', label: 'across product, AI, data science and engineering' },

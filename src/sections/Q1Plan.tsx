@@ -29,7 +29,7 @@ export function Q1Plan() {
         ))}
       </ul>
 
-      <aside aria-labelledby="rules-h" className="mt-8 grid gap-4 rounded-[var(--radius-card)] bg-band p-6 text-on-band md:grid-cols-[12rem_minmax(0,1fr)] md:p-8">
+      <aside aria-labelledby="rules-h" className="mt-8 grid gap-4 rounded-[var(--radius-card)] border border-band-rule bg-band p-6 text-on-band md:grid-cols-[12rem_minmax(0,1fr)] md:p-8">
         <h3 id="rules-h" className="h-title !text-on-band">{contractRules.title}</h3>
         <p>{contractRules.body}</p>
       </aside>

@@ -40,10 +40,13 @@ export function LayerStack({ trace, onOpen }: Props) {
 
   return (
     <div>
-      <button type="button" className="btn btn-primary" aria-pressed={exploded} onClick={() => setExploded((x) => !x)}>
-        {exploded ? 'Collapse the layers' : 'Explode the layers'}
-      </button>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_4px]">
+      {/* Only the 3D view (wide screens, motion allowed) can explode, so the button only shows there. */}
+      {motionOK && (
+        <button type="button" className="btn btn-primary hidden lg:inline-flex" aria-pressed={exploded} onClick={() => setExploded((x) => !x)}>
+          Explode the layers
+        </button>
+      )}
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div
           ref={ref}
           data-testid="layer-stack"

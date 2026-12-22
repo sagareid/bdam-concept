@@ -29,15 +29,19 @@ export function ExpiryView() {
   }, []);
 
   const ran = steps.every((s) => s === 'done');
+  const busy = steps.some((s) => s !== 'waiting');
+  const clearTimers = () => { timers.current.forEach(clearTimeout); timers.current = []; };
   const run = () => {
+    clearTimers();
     setRestored(false);
     setLeft(0);
+    setSteps(STEPS.map((_, j) => (j === 0 ? 'running' : 'waiting')));
     STEPS.forEach((_, i) => {
       timers.current.push(window.setTimeout(() => setSteps((p) => p.map((s, j) => (j === i ? 'running' : s))), i * 500));
       timers.current.push(window.setTimeout(() => setSteps((p) => p.map((s, j) => (j === i ? 'done' : s))), i * 500 + 400));
     });
   };
-  const restore = () => { setRestored(true); setSteps(STEPS.map(() => 'waiting')); setLeft(START); };
+  const restore = () => { clearTimers(); setRestored(true); setSteps(STEPS.map(() => 'waiting')); setLeft(START); };
 
   const [ambiguous] = expiryAssets.filter((a) => a.status === 'review');
 
@@ -75,7 +79,7 @@ export function ExpiryView() {
         <p className="label">Policy</p>
         <p className="font-semibold">{expiryPolicy}</p>
         <p className="label mt-5">Time left</p>
-        <p data-testid="countdown" className="stat-num text-5xl">{fmt(left)}</p>
+        <p data-testid="countdown" className="num font-display text-5xl font-bold text-ink">{fmt(left)}</p>
         <ol aria-label="What happens at expiry" className="mt-6 space-y-2">
           {STEPS.map((s, i) => (
             <li key={s} aria-label={`${s}: ${steps[i]}`} data-state={steps[i]} className="flex items-center justify-between gap-3 border-b border-mist pb-2 text-sm">
@@ -87,7 +91,7 @@ export function ExpiryView() {
           ))}
         </ol>
         <div className="mt-5 flex flex-wrap gap-2">
-          <button type="button" className="btn btn-primary min-h-10" onClick={run}>Run the expiry now</button>
+          <button type="button" className="btn btn-primary min-h-10" onClick={run} disabled={busy}>Run the expiry now</button>
           <button type="button" className="btn min-h-10" onClick={restore} disabled={!ran}>Restore</button>
         </div>
         <p aria-live="polite" className="mt-3 text-sm text-graphite">

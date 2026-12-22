@@ -22,9 +22,10 @@ describe('Layer stack', () => {
     render(<Layer />);
     const stack = screen.getByTestId('layer-stack');
     await waitFor(() => expect(stack).toHaveAttribute('data-exploded', 'true'));
-    await user.click(screen.getByRole('button', { name: 'Collapse the layers' }));
+    const btn = screen.getByRole('button', { name: 'Explode the layers' });
+    await user.click(btn);
     expect(stack).toHaveAttribute('data-exploded', 'false');
-    await user.click(screen.getByRole('button', { name: 'Explode the layers' }));
+    await user.click(btn);
     expect(stack).toHaveAttribute('data-exploded', 'true');
   });
 
@@ -88,8 +89,8 @@ describe('Trace a workflow', () => {
     const steps = within(screen.getByRole('list', { name: 'Workflow steps' })).getAllByRole('listitem');
     expect(steps).toHaveLength(6);
     expect(steps[0]).toHaveTextContent('DocuSign term');
-    const lit = slabs().filter((s) => s.getAttribute('data-active') === 'true').map((s) => s.getAttribute('data-layer'));
-    expect(lit.sort()).toEqual(['1', '3', '4', '5', '6', '7']);
+    const lit = () => slabs().filter((s) => s.getAttribute('data-active') === 'true').map((s) => s.getAttribute('data-layer')).sort();
+    await waitFor(() => expect(lit()).toEqual(['1', '3', '4', '5', '6', '7']), { timeout: 4000 });
     expect(slabs()[1]).toHaveAttribute('data-active', 'false');
   });
 });

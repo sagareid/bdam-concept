@@ -14,6 +14,6 @@ export interface OntologyEdge { from: string; to: string; label: string }
 export interface OntologyBranch { id: string; title: string; nodes: string[]; body: string }
 export interface Benefit { metric: string; today: string; proof: string }
 export interface Pillar { title: string; role: string; points: string[] }
-export interface WhyStat { prefix?: string; value: number; suffix: string; label: string }
+export interface WhyStat { prefix?: string; from?: number; value: number; suffix: string; label: string }
 export interface Need { need: string; skill: string; shown: string[]; forBdam: string }
 export interface PlanStep { day: number; title: string; points: string[] }

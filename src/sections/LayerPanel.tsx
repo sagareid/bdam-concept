@@ -13,7 +13,7 @@ export function LayerPanel({ layer, onClose, returnFocus }: { layer: Layer | nul
           // The sheet has no trigger of its own, so focus goes back to the slab that opened it.
           onCloseAutoFocus={(e) => { e.preventDefault(); returnFocus(); }}
           data-variant={narrow ? 'sheet' : 'side'}
-          className="max-h-[85dvh] overflow-y-auto border-mist bg-panel p-8 text-base text-ink data-[side=bottom]:rounded-t-[var(--radius-card)] data-[side=right]:w-full data-[side=right]:sm:max-w-md"
+          className="data-[side=bottom]:max-h-[85dvh] overflow-y-auto border-mist bg-panel p-8 text-base text-ink data-[side=bottom]:rounded-t-[var(--radius-card)] data-[side=right]:w-full data-[side=right]:sm:max-w-md"
         >
           <p className="label">Layer {layer.id} of 7</p>
           <SheetTitle className="font-display text-2xl font-semibold text-ink">{layer.title}</SheetTitle>

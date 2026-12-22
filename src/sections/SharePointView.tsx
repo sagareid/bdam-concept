@@ -9,7 +9,7 @@ export function SharePointView() {
   return (
     <section aria-label="Brand assets found on SharePoint">
       <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-mist pb-4">
-        <p><span data-testid="leakage" className="stat-num text-5xl">{left}</span> <span className="text-sm text-graphite">brand assets outside bDAM</span></p>
+        <p><span data-testid="leakage" className="num font-display text-5xl font-bold text-ink">{left}</span> <span className="text-sm text-graphite">brand assets outside bDAM</span></p>
         <p className="text-sm text-graphite">Found through Content Federation Service. Copies stay flagged until moved.</p>
       </div>
       <ul className="mt-4 grid gap-3 md:grid-cols-2">
