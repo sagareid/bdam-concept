@@ -24,11 +24,6 @@ export const expiryLoop = {
   ],
 };
 
-export const contractRules = {
-  title: 'Contract rules',
-  body: 'Signed DocuSign version is the record. SharePoint-only contracts are extracted but marked unverified until Legal confirms. Only usage terms are extracted; fees and personal details stay in the source. An ambiguous term means “needs review”, and the asset isn’t cleared for paid or external use.',
-};
-
 export const roadmap: { release: string; when: string; items: string }[] = [
   { release: 'R1', when: 'Q1', items: 'Baselines, apparel ontology v1, rights and validity feeds, SharePoint connectors, simpler upload, faster search.' },
   { release: 'R2', when: 'Next', items: 'The end-to-end rights-expiry loop, then discovery and ingestion agents and the SharePoint-to-bDAM workflow.' },
@@ -41,6 +36,13 @@ export const notDo = [
   'Creative intelligence handed to marketing analytics as a recommendation, not built by bDAM.',
   'No extracting legacy contracts before Legal agrees the field model.',
 ];
+
+/** Legend under the not-do list: what "creative intelligence" means there. */
+export const creativeIntelligence = {
+  term: 'Creative intelligence',
+  definition: 'Knowing how each creative asset performs once it’s live: engagement, conversion and sales by market and channel, traced back to the image or video that drove them. It tells teams which creative to make more of and which to retire.',
+  why: 'Marketing analytics already owns campaign performance, so bDAM supplies clean asset IDs and metadata rather than building a second analytics tool.',
+};
 
 export const risks: { risk: string; mitigation: string }[] = [
   { risk: 'Contract extraction accuracy', mitigation: 'Legal review; start with new contracts.' },

@@ -40,9 +40,10 @@ describe('Q1 plan', () => {
     expect(r2.textContent).toMatch(/expiry loop/i);
   });
 
-  it('contract rules strip, three-release roadmap, not-do and risks lists', () => {
+  it('no contract rules strip; three-release roadmap, not-do and risks lists', () => {
     render(<Q1Plan />);
-    expect(screen.getByText(/^Signed DocuSign version is the record\./)).toBeInTheDocument();
+    expect(screen.queryByText(/^Signed DocuSign version is the record\./)).toBeNull();
+    expect(screen.queryByRole('complementary', { name: 'Contract rules' })).toBeNull();
     expect(within(screen.getByRole('list', { name: 'Release roadmap' })).getAllByRole('listitem')).toHaveLength(3);
     expect(within(screen.getByRole('list', { name: 'What I’d deliberately not do' })).getAllByRole('listitem')).toHaveLength(4);
     expect(within(screen.getByRole('list', { name: 'Risks I’d manage' })).getAllByRole('listitem')).toHaveLength(4);
@@ -55,5 +56,14 @@ describe('Q1 plan', () => {
       expect(c.className).not.toMatch(/col-span|row-span/);
       expect(c).toHaveClass('h-full');
     }
+  });
+
+  it('explains creative intelligence right under the not-do list', () => {
+    render(<Q1Plan />);
+    const list = screen.getByRole('list', { name: 'What I’d deliberately not do' });
+    const legend = screen.getByRole('note', { name: 'What creative intelligence means' });
+    expect(list.compareDocumentPosition(legend) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(legend).toHaveTextContent(/performance/i);
+    expect(legend).toHaveTextContent(/creative asset/i);
   });
 });

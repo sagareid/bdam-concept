@@ -81,10 +81,6 @@ describe('dark mode overlays and strips', () => {
     for (const f of ['components/ui/sheet.tsx', 'components/ui/dialog.tsx']) expect(read(f), f).not.toMatch(/graphite-foreground/);
   });
 
-  it('the contract rules strip has an edge so it shows on dark stone', () => {
-    render(<Q1Plan />);
-    expect(screen.getByRole('complementary', { name: 'Contract rules' })).toHaveClass('border');
-  });
 });
 
 describe('accent never sits on a dark-mode panel (2.96:1)', () => {

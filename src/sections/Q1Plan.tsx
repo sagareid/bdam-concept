@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Section } from '@/components/Section';
-import { contractRules, expiryLoop, headlines, notDo, q1Cards, risks, roadmap } from '@/content';
+import { creativeIntelligence as ci, expiryLoop, headlines, notDo, q1Cards, risks, roadmap } from '@/content';
 
 export function Q1Plan() {
   return (
@@ -42,10 +42,6 @@ export function Q1Plan() {
         </ol>
       </section>
 
-      <aside aria-labelledby="rules-h" className="mt-8 grid gap-4 rounded-[var(--radius-card)] border border-band-rule bg-band p-6 text-on-band md:grid-cols-[12rem_minmax(0,1fr)] md:p-8">
-        <h3 id="rules-h" className="h-title !text-on-band">{contractRules.title}</h3>
-        <p>{contractRules.body}</p>
-      </aside>
 
       <h3 className="h-title mt-16">Release roadmap</h3>
       <ol aria-label="Release roadmap" className="mt-6 grid border-t border-ink md:grid-cols-3">
@@ -63,6 +59,11 @@ export function Q1Plan() {
           <ul aria-label="What I’d deliberately not do" className="mt-4 space-y-3">
             {notDo.map((n) => <li key={n} className="border-l-2 border-ink pl-4 text-ink">{n}</li>)}
           </ul>
+          <aside role="note" aria-labelledby="ci-h" className="mt-6 rounded-[var(--radius-card)] bg-panel p-5">
+            <p id="ci-h" className="label"><span className="sr-only">What creative intelligence means</span><span aria-hidden="true">Legend: {ci.term.toLowerCase()}</span></p>
+            <p className="mt-2 text-ink"><strong className="font-semibold">{ci.term}</strong>: {ci.definition}</p>
+            <p className="mt-2 text-sm text-graphite">{ci.why}</p>
+          </aside>
         </div>
         <div>
           <h3 className="h-title">Risks I’d manage</h3>
