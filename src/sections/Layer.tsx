@@ -6,7 +6,6 @@ import { LayerStack } from './LayerStack';
 import { LayerPanel } from './LayerPanel';
 import { TraceWorkflow } from './TraceWorkflow';
 import { OntologyDiagram } from './OntologyDiagram';
-import { OrchestrationLegend } from './OrchestrationLegend';
 
 /** Section 6, the centrepiece: the exploded seven-layer stack, workflow traces and the ontology inside layer 5. */
 export function Layer() {
@@ -35,7 +34,6 @@ export function Layer() {
         <TraceWorkflow selected={traceId} shown={shown} onSelect={setTraceId} />
       </div>
       <p className="label mt-8 max-w-[68ch]">{layerCaption}</p>
-      <OrchestrationLegend />
       <LayerPanel layer={layers.find((l) => l.id === open) ?? null} onClose={() => setOpen(null)} returnFocus={returnFocus} />
 
       <h3 className="h-title mt-24">{ontologyHeading}</h3>

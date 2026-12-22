@@ -27,11 +27,11 @@ export function Benefits() {
 
       <h3 className="h-title mt-16">Guardrail metrics</h3>
       <ul aria-label="Guardrail metrics" className="mt-6 grid gap-4 md:grid-cols-3">
-        {guardrailMetrics.map((g, i) => (
-          <li key={g.metric} className={i === 0 ? 'card card-alert flex flex-col gap-2 p-6' : 'card flex flex-col gap-2 p-6'}>
+        {guardrailMetrics.map((g) => (
+          <li key={g.metric} className="card card-alert flex flex-col gap-2 p-6">
             <h4 className="font-display text-xl font-semibold text-ink">{g.metric}</h4>
             <p className="text-ink">{g.what}</p>
-            <p className={i === 0 ? 'mt-auto border-l-2 border-accent pl-3 font-semibold text-ink' : 'mt-auto pl-3.5 font-semibold text-ink'}>{g.target}</p>
+            <p className="mt-auto border-l-2 border-accent pl-3 font-semibold text-ink">{g.target}</p>
           </li>
         ))}
       </ul>

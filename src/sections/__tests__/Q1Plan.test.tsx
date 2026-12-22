@@ -6,7 +6,7 @@ describe('Q1 plan', () => {
   it('is the q1 stone band with the brief headline', () => {
     const { container } = render(<Q1Plan />);
     expect(container.querySelector('section#q1')).toHaveClass('band-stone');
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('What I’d ship in my first quarter, on Nuxeo as it is today.');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('What I’d ship in Q1.');
   });
 
   it('five cards, each tagged Q1, in brief order', () => {
@@ -24,5 +24,14 @@ describe('Q1 plan', () => {
     expect(within(screen.getByRole('list', { name: 'Release roadmap' })).getAllByRole('listitem')).toHaveLength(3);
     expect(within(screen.getByRole('list', { name: 'What I’d deliberately not do' })).getAllByRole('listitem')).toHaveLength(4);
     expect(within(screen.getByRole('list', { name: 'Risks I’d manage' })).getAllByRole('listitem')).toHaveLength(4);
+  });
+
+  it('all five Q1 cards are the same size: none spans extra columns or rows', () => {
+    render(<Q1Plan />);
+    const cards = within(screen.getByRole('list', { name: 'Ships in Q1' })).getAllByRole('listitem', { name: /./ });
+    for (const c of cards) {
+      expect(c.className).not.toMatch(/col-span|row-span/);
+      expect(c).toHaveClass('h-full');
+    }
   });
 });

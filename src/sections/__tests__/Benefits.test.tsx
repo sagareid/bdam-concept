@@ -27,4 +27,11 @@ describe('Benefits', () => {
     expect(items[0]).toHaveTextContent('Target zero');
     expect(items[2]).toHaveTextContent('Trending down');
   });
+
+  it('every guardrail is highlighted the same way, not just the first', () => {
+    render(<Benefits />);
+    const items = within(screen.getByRole('list', { name: 'Guardrail metrics' })).getAllByRole('listitem');
+    for (const i of items) expect(i).toHaveClass('card-alert');
+    expect(new Set(items.map((i) => i.className)).size).toBe(1);
+  });
 });

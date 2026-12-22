@@ -4,6 +4,7 @@ import { SourceRef } from '@/components/SourceRef';
 import { gapCallout, headlines, tools } from '@/content';
 import { cn } from '@/lib/utils';
 import { BuildVsBuy } from './BuildVsBuy';
+import { OrchestrationLegend } from './OrchestrationLegend';
 
 export function Gap() {
   const [selected, setSelected] = useState(0);
@@ -63,6 +64,7 @@ export function Gap() {
         </section>
       </div>
       <p className="mt-16 max-w-[34ch] border-l-2 border-accent pl-6 font-display text-[clamp(1.75rem,2vw+1rem,2.5rem)] font-semibold leading-tight text-ink">{gapCallout}</p>
+      <OrchestrationLegend />
       <BuildVsBuy />
     </Section>
   );

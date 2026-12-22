@@ -8,7 +8,7 @@ export const headlines: Record<SectionId, string> = {
   law: '2 August 2026.',
   gap: 'Good tools exist, but each one sees only its own system.',
   layer: 'The North Star: an agentic layer where people ask and agents do the work, with approval where it matters.',
-  q1: 'What I’d ship in my first quarter, on Nuxeo as it is today.',
+  q1: 'What I’d ship in Q1.',
   try: 'Try it: ask the DAM.',
   benefits: 'Benefits, measured on the metrics the role already owns.',
   why: 'Why I’m the right person to build this.',

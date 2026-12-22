@@ -4,11 +4,8 @@ import { orchestrationLegend as o } from '@/content';
 /** Explains layer 2's two options, Agent Mesh and an in-house orchestrator, side by side. */
 export function OrchestrationLegend() {
   return (
-    <section aria-labelledby="orch-h" className="mt-12 rounded-[var(--radius-card)] border border-mist p-6 md:p-8">
-      <div className="flex flex-wrap items-baseline gap-3">
-        <span className="grid size-6 place-items-center rounded-full border border-ink text-xs font-semibold text-ink" aria-hidden="true">2</span>
-        <h3 id="orch-h" className="h-title">{o.title}</h3>
-      </div>
+    <section aria-labelledby="orch-h" className="mt-16 rounded-[var(--radius-card)] border border-mist p-6 md:p-8">
+      <h3 id="orch-h" className="h-title">{o.title}</h3>
       <p className="mt-3 max-w-[68ch] text-ink">{o.intro}</p>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {o.options.map((opt) => (

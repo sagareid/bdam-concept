@@ -1,5 +1,5 @@
 // User feedback after testing the layers section (2026-12-22).
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, afterEach } from 'vitest';
 import { media } from '@/test/setup';
@@ -8,6 +8,7 @@ import * as engine from '@/demo/engine';
 import { Layer } from '@/sections/Layer';
 import { Hero } from '@/sections/Hero';
 import { TryIt } from '@/sections/TryIt';
+import { Gap } from '@/sections/Gap';
 
 afterEach(() => { media.reducedMotion = false; });
 
@@ -85,8 +86,17 @@ describe('copy: CDN only, no assumed customer stack', () => {
 });
 
 describe('orchestration legend', () => {
+  it('sits in the gap section, just before build or buy, not in the layer section', () => {
+    const { container: layer } = render(<Layer />);
+    expect(within(layer).queryByRole('region', { name: 'Legend: who runs the agents' })).toBeNull();
+    const { container } = render(<Gap />);
+    const legend = within(container).getByRole('region', { name: 'Legend: who runs the agents' });
+    const bvb = within(container).getByRole('region', { name: 'Build or buy' });
+    expect(legend.compareDocumentPosition(bvb) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('explains Agent Mesh and an in-house orchestrator side by side, with the Day 60 decision and a source', () => {
-    render(<Layer />);
+    render(<Gap />);
     const legend = screen.getByRole('region', { name: 'Legend: who runs the agents' });
     expect(legend).toHaveTextContent('Hyland Enterprise Agent Mesh');
     expect(legend).toHaveTextContent('In-house orchestrator');

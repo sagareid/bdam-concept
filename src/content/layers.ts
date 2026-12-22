@@ -22,7 +22,7 @@ export const layers: Layer[] = [
   },
   {
     id: 2, title: 'Agent orchestration', short: 'Routes requests and events to the right agent.', does: 'Routes requests and events to the right agent; manages state, retries and cost limits.',
-    components: ['Hyland Enterprise Agent Mesh or an in-house orchestrator (decision at Day 60; see the legend below the stack)', 'Events from the source systems'],
+    components: ['Hyland Enterprise Agent Mesh or an in-house orchestrator (decision at Day 60; see the legend in The gap)', 'Events from the source systems'],
     actions: ['Start the rights-expiry workflow when a contract ends', 'Send a search to the discovery agent'],
     owner: 'bDAM with Technology', release: 'R1 (one workflow)',
   },
@@ -113,7 +113,7 @@ export const ontologyHeading = 'Inside layer 5: everything an asset is linked to
 /** Legend for layer 2: the two ways to run the agents, decided at Day 60. Hyland facts from source 11. */
 export const orchestrationLegend = {
   title: 'Legend: who runs the agents',
-  intro: 'Orchestration is the traffic control for agents: it decides which agent handles a request or event, passes context between them, retries what fails and keeps each one inside its limits. Layer 2 can be run two ways.',
+  intro: 'Orchestration is the traffic control for agents: it decides which agent handles a request or event, passes context between them, retries what fails and keeps each one inside its limits. In the agentic layer, that job (layer 2, agent orchestration) can be done two ways.',
   options: [
     {
       name: 'Hyland Enterprise Agent Mesh',
