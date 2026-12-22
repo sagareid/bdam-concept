@@ -5,8 +5,27 @@ import App from '../App';
 describe('App', () => {
   afterEach(() => window.history.replaceState(null, '', '/'));
 
-  // Re-enabled in Task 13 once law and q1 sections exist.
-  it.todo('sections render in brief order: hero, day, problems, evidence, law, gap, layer, q1, try, benefits, why, talk');
+  it('sections render in brief order', () => {
+    const { container } = render(<App />);
+    const ids = [...container.querySelectorAll('main section[id]')].map((s) => s.id);
+    expect(ids).toEqual(['hero', 'day', 'problems', 'evidence', 'law', 'gap', 'layer', 'q1', 'try', 'benefits', 'why', 'talk']);
+  });
+
+  it('bands alternate as the direction sets them', () => {
+    const { container } = render(<App />);
+    const band = (id: string) => [...container.querySelector(`section#${id}`)!.classList].find((c) => c.startsWith('band-'));
+    expect(['hero', 'day', 'problems', 'evidence', 'law', 'gap', 'layer', 'q1', 'try', 'benefits', 'why', 'talk'].map(band)).toEqual([
+      'band-ink', 'band-paper', 'band-stone', 'band-paper', 'band-ink', 'band-stone', 'band-paper', 'band-stone', 'band-ink', 'band-paper', 'band-stone', 'band-ink',
+    ]);
+  });
+
+  it('the summary covers the layer and the Q1 plan, with a print button', () => {
+    window.history.replaceState(null, '', '/bdam-concept/?view=summary');
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 2, name: 'The layer' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'What ships in Q1' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Print or save as PDF' })).toBeInTheDocument();
+  });
 
   it('footer carries both disclaimers and 14 numbered sources', () => {
     const { container } = render(<App />);
