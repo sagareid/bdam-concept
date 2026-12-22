@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { GarmentArt } from './GarmentArt';
 import { StatusBadge } from './StatusBadge';
 
-const STEPS = ['Unpublish in Scene7', 'CDN purge', 'Owners notified'] as const;
+const STEPS = ['Unpublish from the CDN', 'Cache purge', 'Owners notified'] as const;
 type StepState = 'waiting' | 'running' | 'done';
 type Decision = null | 'approve' | 'keep' | 'escalate';
 const decisionText: Record<Exclude<Decision, null>, string> = {
@@ -57,7 +57,7 @@ export function ExpiryView() {
               <div className="space-y-1 p-3">
                 <StatusBadge status={a.status} />
                 <p className="text-sm font-semibold">{a.title}</p>
-                <p className="text-xs text-graphite">{ran && a.status === 'blocked' ? 'Unpublished, CDN purged' : a.reason}</p>
+                <p className="text-xs text-graphite">{ran && a.status === 'blocked' ? 'Unpublished, cache purged' : a.reason}</p>
               </div>
             </li>
           ))}

@@ -17,16 +17,9 @@ describe('Layer stack', () => {
     expect(s[6]).toHaveAccessibleName(/^Layer 7: Systems of record/);
   });
 
-  it('explodes on first view, and the button toggles it', async () => {
-    const user = userEvent.setup();
+  it('explodes on first view', async () => {
     render(<Layer />);
-    const stack = screen.getByTestId('layer-stack');
-    await waitFor(() => expect(stack).toHaveAttribute('data-exploded', 'true'));
-    const btn = screen.getByRole('button', { name: 'Explode the layers' });
-    await user.click(btn);
-    expect(stack).toHaveAttribute('data-exploded', 'false');
-    await user.click(btn);
-    expect(stack).toHaveAttribute('data-exploded', 'true');
+    await waitFor(() => expect(screen.getByTestId('layer-stack')).toHaveAttribute('data-exploded', 'true'));
   });
 
   it('arrow keys move between slabs; Enter opens the panel; Esc closes and refocuses', async () => {

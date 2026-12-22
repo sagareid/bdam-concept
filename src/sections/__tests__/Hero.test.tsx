@@ -28,10 +28,10 @@ describe('Hero', () => {
     ]);
   });
 
-  it('graph shows contract, assets, market and the Scene7 unpublish', () => {
+  it('graph shows contract, assets, market and the CDN unpublish', () => {
     render(<Hero />);
     const graph = screen.getByRole('img', { name: /DocuSign/ });
-    for (const t of ['Contract (DocuSign)', 'Asset A', 'Asset B', 'Market', 'Scene7', 'Cleared to 31 Mar', 'Contract expired', 'Unpublished · CDN purged']) {
+    for (const t of ['Contract (DocuSign)', 'Asset A', 'Asset B', 'Market', 'CDN', 'Cleared to 31 Mar', 'Contract expired', 'Unpublished · cache purged']) {
       expect(within(graph).getByText(t)).toBeInTheDocument();
     }
   });

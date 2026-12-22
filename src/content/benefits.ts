@@ -7,8 +7,8 @@ export const benefits: Benefit[] = [
   { metric: 'Time to find an asset', today: 'Hours to confirm the final file and its rights.', proof: 'Timed task studies on common requests, before and after.' },
   { metric: 'Reuse', today: 'Teams reshoot assets that already exist.', proof: 'Briefs cancelled because a cleared match was found.' },
   { metric: 'Metadata quality', today: 'Rights, expiry, colorway and channel fields often blank.', proof: 'Weekly completeness of required fields.' },
-  { metric: 'Workflow completion', today: 'Expiry flags stop at the DAM; nothing reaches Scene7 or the CDN.', proof: 'Share of expiry workflows that finish end to end, unpublish and purge included, on time.' },
-  { metric: 'Platform reliability', today: 'Not measured across the DAM, Scene7 and the CDN as one flow.', proof: 'Agent run success rate, uptime and time to recover a failed run, from the observability log.' },
+  { metric: 'Workflow completion', today: 'Expiry flags stop at the DAM; nothing reaches the CDN.', proof: 'Share of expiry workflows that finish end to end, unpublish and purge included, on time.' },
+  { metric: 'Platform reliability', today: 'Not measured across the DAM and the CDN as one flow.', proof: 'Agent run success rate, uptime and time to recover a failed run, from the observability log.' },
 ];
 
 export const guardrailMetrics: { metric: string; what: string; target: string }[] = [

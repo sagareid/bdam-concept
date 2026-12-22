@@ -6,7 +6,7 @@ export const q1Cards: Q1Card[] = [
   { title: 'Rights as required, structured fields', body: 'In Nuxeo: talent, markets, channels, expiry and AI-edit type, mandatory before “approved”. Consumer colorway names mapped to factory codes.' },
   {
     title: 'The rights-expiry loop, end to end',
-    flow: ['Contract terms from DocuSign', 'Minimal ECE ontology', 'Nuxeo assets', 'At expiry: Scene7 unpublish and CDN purge'],
+    flow: ['Contract terms from DocuSign', 'Minimal ECE ontology', 'Nuxeo assets', 'At expiry: CDN unpublish and purge'],
     body: 'Under a Legal-approved policy; owners alerted 30, 14 and 7 days ahead. Extends the existing expiry workflow.',
   },
   { title: 'A lighter upload', body: '3 required fields at upload, AI-suggested tags confirmed by the librarian, and an agency delivery route into bDAM.' },

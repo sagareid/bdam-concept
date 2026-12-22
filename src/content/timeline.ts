@@ -22,7 +22,7 @@ export function timelineTotals(steps: TimelineStep[] = timeline) {
 
 export const threeWeeksLater = {
   title: 'Three weeks later',
-  body: 'The DAM’s expiry workflow flagged that a run ambassador’s contract had ended. But nothing reached Scene7 or the CDN, so the campaign banner kept serving on the EU homepage and in paid social for three more weeks. The ambassador’s agency spotted it first. The team did an emergency swap and cache purge across regions.',
+  body: 'The DAM’s expiry workflow flagged that a run ambassador’s contract had ended. But nothing reached the CDN, so the campaign banner kept serving on the EU homepage and in paid social for three more weeks. The ambassador’s agency spotted it first. The team did an emergency swap and cache purge across regions.',
 };
 
 export const personaCaption = 'Composite persona built from published industry research and practitioner accounts.';

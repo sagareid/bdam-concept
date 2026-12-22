@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { DrawPath } from '@/components/DrawPath';
 import { useMotionOK } from '@/hooks/useMotionOK';
 
-// Plays once: links draw in, Asset A clears, Asset B's contract expires, then B is unpublished in Scene7.
+// Plays once: links draw in, Asset A clears, Asset B's contract expires, then B is unpublished from the CDN.
 type NodeId = 'contract' | 'assetA' | 'assetB' | 'market' | 'scene7';
 const nodes: Record<NodeId, { label: string; x: number; y: number; w: number }> = {
   contract: { label: 'Contract (DocuSign)', x: 0, y: 150, w: 168 },
   assetA: { label: 'Asset A', x: 214, y: 50, w: 96 },
   assetB: { label: 'Asset B', x: 214, y: 250, w: 96 },
   market: { label: 'Market', x: 360, y: 150, w: 88 },
-  scene7: { label: 'Scene7', x: 360, y: 340, w: 88 },
+  scene7: { label: 'CDN', x: 360, y: 340, w: 88 },
 };
 const H = 40;
 const mid = (id: NodeId, side: 'l' | 'r' | 'b' | 't') => {
@@ -45,7 +45,7 @@ export function HeroGraph() {
     <figure className="relative">
       <svg viewBox="-4 0 460 420" className="h-auto w-full max-w-[540px] overflow-visible" role="img" aria-labelledby="hero-graph-title">
         <title id="hero-graph-title">
-          A contract in DocuSign governs Asset A and Asset B for a market. Asset A is cleared to 31 March. Asset B’s contract expired, so it is unpublished in Scene7 and the CDN is purged.
+          A contract in DocuSign governs Asset A and Asset B for a market. Asset A is cleared to 31 March. Asset B’s contract expired, so it is unpublished from the CDN and the cache is purged.
         </title>
         {links.map((d, i) => (
           <DrawPath key={d} d={d} stroke="var(--color-on-band-muted)" strokeWidth={1.25} fill="none" play delay={i * STEP} duration={STEP} />
@@ -69,7 +69,7 @@ export function HeroGraph() {
         })}
         <text x={nodes.assetA.x} y={nodes.assetA.y - 12} fontSize={13} style={{ fill: 'var(--color-on-band)', ...show(1) }}>Cleared to 31 Mar</text>
         <text x={nodes.assetB.x} y={nodes.assetB.y - 12} fontSize={13} style={{ fill: 'var(--color-on-band)', ...show(2) }}>Contract expired</text>
-        <text x={nodes.scene7.x} y={nodes.scene7.y + H + 22} fontSize={13} style={{ fill: 'var(--color-on-band)', ...show(3) }}>Unpublished · CDN purged</text>
+        <text x={nodes.scene7.x} y={nodes.scene7.y + H + 22} fontSize={13} style={{ fill: 'var(--color-on-band)', ...show(3) }}>Unpublished · cache purged</text>
       </svg>
     </figure>
   );

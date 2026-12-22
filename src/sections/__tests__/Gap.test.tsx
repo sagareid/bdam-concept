@@ -39,7 +39,7 @@ describe('Gap', () => {
 
   it('shows the gap callout verbatim', () => {
     render(<Gap />);
-    expect(screen.getByText('The gap: an apparel ontology that connects contract, asset, rendition, market, channel and AI edit, and acts on it in Scene7. The pieces exist. Nobody has joined them.')).toBeInTheDocument();
+    expect(screen.getByText('The gap: an apparel ontology that connects contract, asset, rendition, market, channel and AI edit, and acts on it at the CDN. The pieces exist. Nobody has joined them.')).toBeInTheDocument();
   });
 
   it('build-vs-buy card scores on the posting criteria with recommendation and open decision', () => {

@@ -164,11 +164,12 @@
   .lslab[data-active="true"] { border-color: var(--color-accent); background: color-mix(in oklab, var(--color-accent) 8%, var(--color-paper)); }
   .lslab-n { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--color-graphite); }
   .lslab[data-active="true"] .lslab-n { color: var(--color-accent); }
-  .lslab-label b, .lstack-side b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.25; }
-  .lslab-label span, .lstack-side span { display: block; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite); }
-  .lstack-side, .lstack-trace { display: none; }
-  .lstack-side span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .lstack-side b { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .lslab-label b, .lstack-side-text b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.25; }
+  .lslab-label span, .lstack-side-text span { display: block; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite); }
+  .lslab[data-linked="true"] { border-color: var(--color-ink); }
+  .lstack-side { display: none; }
+  .lstack-side-text span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lstack-side-text b { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
   .lstack-rail { display: grid; grid-template-columns: 4px minmax(0, 1fr); gap: var(--space-md); }
   .lstack-rail::before { content: ""; background: var(--color-ink); border-radius: 2px; }
   @media (min-width: 64rem) {
@@ -191,18 +192,20 @@
     .lstack[data-flat="false"] .lslab-label { display: none; }
     .lstack[data-flat="false"] .lslab:hover, .lstack[data-flat="false"] .lslab:focus-visible { --lift: -14px; border-color: var(--color-ink); }
     .lstack[data-flat="false"][data-exploded="true"] .lslab { --y: var(--y-open); }
+    /* Each description sits level with its slab's right corner (slab centre: i × 86 + 70px), joined by a leader line. */
     .lstack[data-flat="false"] .lstack-side {
-      position: absolute; left: calc(4% + 300px); right: 0; top: calc(var(--i) * 86px + 40px); display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-sm);
-      opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); pointer-events: none;
-      max-height: 80px; overflow: hidden;
+      position: absolute; left: calc(4% + 292px); right: 0; top: calc(var(--i) * 86px + 58px); display: grid; grid-template-columns: 28px 1.75rem minmax(0, 1fr); gap: var(--space-xs); align-items: start;
+      max-height: 80px; overflow: hidden; cursor: pointer;
+      opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out), color var(--dur-short) var(--ease-out);
     }
-    .lstack[data-flat="false"] .lstack-side::before { content: ""; height: 1px; margin-top: 0.7em; background: var(--color-graphite); }
+    .lstack[data-flat="false"] .lstack-side::before { content: ""; height: 1px; margin-top: 12px; background: var(--color-graphite); transition: background-color var(--dur-short) var(--ease-out); }
+    .lstack[data-flat="false"] .lstack-side[data-linked="true"]::before, .lstack[data-flat="false"] .lstack-side[data-active="true"]::before { background: var(--color-ink); height: 2px; }
+    .lstack[data-flat="false"] .lstack-side[data-linked="true"] .lstack-side-text span { color: var(--color-ink); }
+    .lstack-side-n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 12px; border: 1px solid var(--color-mist); font-size: 0.75rem; font-weight: 600; color: var(--color-ink); }
+    .lstack-side[data-linked="true"] .lstack-side-n { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-paper); }
+    .lstack-side[data-active="true"] .lstack-side-n { border-color: var(--color-accent); background: var(--color-accent); color: #FFFFFF; }
     .lstack[data-flat="false"][data-exploded="true"] .lstack-side { opacity: 1; transform: none; transition-delay: calc(var(--i) * 60ms + 300ms); }
-    .lstack[data-flat="false"][data-exploded="true"] .lstack-trace { display: block; position: absolute; left: calc(4% + 250px); top: 0; width: 60px; height: calc(7 * 86px + 40px); overflow: visible; pointer-events: none; }
   }
-  .lstack-trace path { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linejoin: round; }
-  .lstack-trace circle { fill: var(--color-accent); }
-  .lstack-trace text { fill: #FFFFFF; font-size: 11px; font-weight: 600; }
 }
 
 @media print {

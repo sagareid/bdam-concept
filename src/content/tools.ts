@@ -9,7 +9,7 @@ export const tools: Tool[] = [
   { name: 'CreativeX · Vidmob', strongAt: 'Brand and creative scoring.', fallsShort: 'Score finished ads, not the asset of record; ignore rights and AI provenance.', sourceId: 14 },
 ];
 
-export const gapCallout = 'The gap: an apparel ontology that connects contract, asset, rendition, market, channel and AI edit, and acts on it in Scene7. The pieces exist. Nobody has joined them.';
+export const gapCallout = 'The gap: an apparel ontology that connects contract, asset, rendition, market, channel and AI edit, and acts on it at the CDN. The pieces exist. Nobody has joined them.';
 
 export type Criterion = 'Value' | 'Feasibility' | 'Effort' | 'Risk';
 
@@ -29,5 +29,5 @@ export const buildVsBuy = {
     body: 'Duplicates the system of record, adds a vendor, slower to ship.',
     ratings: { Value: 'Similar', Feasibility: 'Lower', Effort: 'Higher', Risk: 'Higher' } as Record<Criterion, string>,
   },
-  openDecision: { label: 'Open decision for Day 60 feasibility', body: 'Agent Mesh vs an in-house orchestrator on the team’s AWS, Kafka and Kubernetes stack.' },
+  openDecision: { label: 'Open decision for Day 60 feasibility', body: 'Agent Mesh vs an in-house orchestrator, decided with Technology once I know the team’s stack.' },
 };

@@ -37,7 +37,7 @@ describe('Day in the life timeline', () => {
     expect(screen.getByText('Messages the studio producer on Slack; waits for confirmation of the approved master.')).toBeInTheDocument();
     const card = screen.getByRole('heading', { name: 'Three weeks later' }).closest('article')!;
     expect(card).toHaveClass('card-alert');
-    expect(card).toHaveTextContent(/^Three weeks laterThe DAM’s expiry workflow flagged that a run ambassador’s contract had ended\. But nothing reached Scene7 or the CDN/);
+    expect(card).toHaveTextContent(/^Three weeks laterThe DAM’s expiry workflow flagged that a run ambassador’s contract had ended\. But nothing reached the CDN/);
     expect(screen.getByText('Composite persona built from published industry research and practitioner accounts.')).toBeInTheDocument();
   });
 

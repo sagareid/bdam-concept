@@ -44,20 +44,10 @@ describe('trace is sequenced', () => {
 });
 
 describe('layer stack controls', () => {
-  it('no explode button when the stack is flat (reduced motion)', () => {
+  it('no explode toggle when the stack is flat (reduced motion)', () => {
     media.reducedMotion = true;
     render(<Layer />);
-    expect(screen.queryByRole('button', { name: 'Explode the layers' })).toBeNull();
-  });
-
-  it('the explode button keeps one label and toggles aria-pressed', async () => {
-    const user = userEvent.setup();
-    render(<Layer />);
-    const btn = screen.getByRole('button', { name: 'Explode the layers' });
-    await waitFor(() => expect(btn).toHaveAttribute('aria-pressed', 'true'));
-    const before = btn.getAttribute('aria-pressed');
-    await user.click(btn);
-    expect(screen.getByRole('button', { name: 'Explode the layers' }).getAttribute('aria-pressed')).not.toBe(before);
+    expect(screen.queryByRole('switch', { name: 'Exploded view' })).toBeNull();
   });
 
   it('the side panel is full height; only the bottom sheet is capped', async () => {
@@ -123,7 +113,7 @@ describe('expiry run and restore stay consistent', () => {
     await act(async () => { vi.advanceTimersByTime(2000); });
     await act(async () => { fireEvent.click(v().getByRole('button', { name: 'Restore' })); });
     await act(async () => { vi.advanceTimersByTime(3000); });
-    for (const s of v().getAllByRole('listitem', { name: /^(Unpublish in Scene7|CDN purge|Owners notified)/ })) expect(s).toHaveAttribute('data-state', 'waiting');
+    for (const s of v().getAllByRole('listitem', { name: /^(Unpublish from the CDN|Cache purge|Owners notified)/ })) expect(s).toHaveAttribute('data-state', 'waiting');
     expect(v().getByText(/Restored/)).toBeInTheDocument();
   });
 });

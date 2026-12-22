@@ -146,7 +146,7 @@ describe('Demo: contract expires tomorrow', () => {
     const user = await open();
     expect(view().getByRole('button', { name: 'Restore' })).toBeDisabled();
     await user.click(view().getByRole('button', { name: 'Run the expiry now' }));
-    const steps = view().getAllByRole('listitem', { name: /^(Unpublish in Scene7|CDN purge|Owners notified)/ });
+    const steps = view().getAllByRole('listitem', { name: /^(Unpublish from the CDN|Cache purge|Owners notified)/ });
     for (const s of steps) await waitFor(() => expect(s).toHaveAttribute('data-state', 'done'), { timeout: 3000 });
     expect(view().getByRole('button', { name: 'Restore' })).toBeEnabled();
     await user.click(view().getByRole('button', { name: 'Restore' }));

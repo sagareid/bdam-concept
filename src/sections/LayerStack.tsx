@@ -3,15 +3,13 @@ import { useInView } from 'framer-motion';
 import { layers, observability, type Trace } from '@/content';
 import { useMotionOK } from '@/hooks/useMotionOK';
 import { cn } from '@/lib/utils';
+import { Switch } from '@/components/ui/switch';
 
 interface Props {
-  /** The workflow being traced, if any; its layers light up and a numbered path joins them. */
+  /** The workflow being traced, if any; its slabs and their numbered descriptions light up in step order. */
   trace: Trace | null;
   onOpen: (layerId: number) => void;
 }
-
-/** Spacing of the exploded slabs, shared with the CSS in globals.css (.lstack). */
-const STEP_Y = 86;
 
 /**
  * Seven slabs, compact by default. They separate on first view or on the button, each tilted in
@@ -23,6 +21,8 @@ export function LayerStack({ trace, onOpen }: Props) {
   const seen = useInView(ref, { once: true, amount: 0.3 });
   const [exploded, setExploded] = useState(false);
   const slabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // The layer whose slab and description are linked (hover or focus on either).
+  const [linked, setLinked] = useState<number | null>(null);
 
   useEffect(() => { if (seen) setExploded(true); }, [seen]);
 
@@ -35,16 +35,14 @@ export function LayerStack({ trace, onOpen }: Props) {
     slabRefs.current[Math.min(layers.length - 1, Math.max(0, i + d))]?.focus();
   };
 
-  // Numbered path beside the side labels: one point per step, zig-zagging so revisits stay readable.
-  const points = trace?.steps.map((s, k) => ({ x: 14 + (k % 2) * 26, y: (s.layer - 1) * STEP_Y + 58, k })) ?? [];
-
   return (
     <div>
-      {/* Only the 3D view (wide screens, motion allowed) can explode, so the button only shows there. */}
+      {/* Only the 3D view (wide screens, motion allowed) can explode, so the toggle only shows there. */}
       {motionOK && (
-        <button type="button" className="btn btn-primary hidden lg:inline-flex" aria-pressed={exploded} onClick={() => setExploded((x) => !x)}>
-          Explode the layers
-        </button>
+        <label className="hidden cursor-pointer items-center gap-3 font-semibold text-ink lg:inline-flex">
+          <Switch checked={exploded} onCheckedChange={setExploded} aria-label="Exploded view" />
+          Exploded view
+        </label>
       )}
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div
@@ -54,17 +52,6 @@ export function LayerStack({ trace, onOpen }: Props) {
           data-flat={!motionOK}
           className="lstack"
         >
-          {points.length > 0 && (
-            <svg className="lstack-trace" aria-hidden="true" viewBox={`0 0 60 ${layers.length * STEP_Y + 40}`} preserveAspectRatio="xMinYMin meet">
-              <path d={points.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ')} />
-              {points.map((p) => (
-                <g key={p.k}>
-                  <circle cx={p.x} cy={p.y} r={10} />
-                  <text x={p.x} y={p.y + 4} textAnchor="middle">{p.k + 1}</text>
-                </g>
-              ))}
-            </svg>
-          )}
           <ol aria-label="The seven layers, top to bottom" className="lstack-list">
             {layers.map((l, i) => (
               <li key={l.id} style={{ ['--i' as string]: i }}>
@@ -73,6 +60,11 @@ export function LayerStack({ trace, onOpen }: Props) {
                   type="button"
                   data-layer={l.id}
                   data-active={lit.has(l.id)}
+                  data-linked={linked === l.id}
+                  onMouseEnter={() => setLinked(l.id)}
+                  onMouseLeave={() => setLinked(null)}
+                  onFocus={() => setLinked(l.id)}
+                  onBlur={() => setLinked(null)}
                   aria-label={`Layer ${l.id}: ${l.title}. ${l.short}`}
                   onClick={() => onOpen(l.id)}
                   onKeyDown={(e) => onKey(e, i)}
@@ -84,9 +76,22 @@ export function LayerStack({ trace, onOpen }: Props) {
                     <span>{l.short}</span>
                   </span>
                 </button>
-                <div className="lstack-side" aria-hidden="true">
-                  <b>{l.title}</b>
-                  <span>{l.short}</span>
+                {/* Mouse twin of the slab: same number, linked on hover, opens the same panel. The slab button is the accessible control. */}
+                <div
+                  className="lstack-side"
+                  aria-hidden="true"
+                  data-layer-label={l.id}
+                  data-linked={linked === l.id}
+                  data-active={lit.has(l.id)}
+                  onMouseEnter={() => setLinked(l.id)}
+                  onMouseLeave={() => setLinked(null)}
+                  onClick={() => onOpen(l.id)}
+                >
+                  <span className="lstack-side-n">{l.id}</span>
+                  <span className="lstack-side-text">
+                    <b>{l.title}</b>
+                    <span>{l.short}</span>
+                  </span>
                 </div>
               </li>
             ))}
