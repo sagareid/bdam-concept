@@ -7,6 +7,7 @@ import { Hero } from '@/sections/Hero';
 import { DayInLife } from '@/sections/DayInLife';
 import { Problems } from '@/sections/Problems';
 import { Evidence } from '@/sections/Evidence';
+import { LawBand } from '@/sections/LawBand';
 import { Gap } from '@/sections/Gap';
 import { Solution } from '@/sections/Solution';
 import { TryIt } from '@/sections/TryIt';
@@ -30,6 +31,7 @@ function FullPage() {
         <DayInLife />
         <Problems />
         <Evidence />
+        <LawBand />
         <Gap />
         <Solution />
         <TryIt />
