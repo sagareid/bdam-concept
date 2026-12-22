@@ -10,7 +10,7 @@ export function WhyMe() {
   const motionOK = useMotionOK();
   const [open, setOpen] = useState(0);
   return (
-    <Section id="why" band="paper-2" headline={headlines.why} intro={whyLede}>
+    <Section id="why" band="stone" headline={headlines.why} intro={whyLede}>
       <ul aria-label="Four pillars" className="mt-12 grid gap-4 sm:grid-cols-2">
         {pillars.map((p, i) => (
           <m.li
@@ -45,7 +45,7 @@ export function WhyMe() {
       </ul>
       <p className="label mt-3">{whyStatsCaption}</p>
 
-      <aside aria-label="The blend" className="sheet crop mt-12 p-6 md:p-10">
+      <aside aria-label="The blend" className="sheet mt-12 p-6 md:p-10">
         <p className="max-w-[48ch] font-display text-[clamp(1.375rem,1.2vw+1rem,2rem)] leading-snug text-ink">
           <strong className="font-normal underline decoration-accent decoration-2 underline-offset-[6px]">{blend.lead}</strong> {blend.body}
         </p>

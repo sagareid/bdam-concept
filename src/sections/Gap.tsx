@@ -19,7 +19,7 @@ export function Gap() {
 
   const tool = tools[selected];
   return (
-    <Section id="gap" band="paper-2" headline={headlines.gap}>
+    <Section id="gap" band="stone" headline={headlines.gap}>
       <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div
           role="radiogroup"
@@ -45,7 +45,7 @@ export function Gap() {
             </button>
           ))}
         </div>
-        <section aria-label={tool.name} aria-live="polite" className="sheet crop p-6 md:p-8">
+        <section aria-label={tool.name} aria-live="polite" className="sheet p-6 md:p-8">
           <h3 className="h-title">{tool.name}</h3>
           <dl className="mt-6 space-y-5">
             <div>

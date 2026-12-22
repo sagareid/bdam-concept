@@ -34,7 +34,7 @@ export function TryIt() {
     >
       <p className="tag mt-6">Synthetic demo data</p>
 
-      <div className="sheet crop mt-8 text-ink">
+      <div className="sheet mt-8 text-ink">
         <div className="flex items-center justify-between border-b border-rule px-5 py-3">
           <p className="font-medium">bDAM search</p>
           <p className="label">Rights-aware</p>

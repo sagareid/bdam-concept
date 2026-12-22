@@ -188,7 +188,7 @@ aria-hidden="true"
         </div>
       </div>
 
-      <div role="status" aria-live={playing ? 'off' : 'polite'} className="sheet crop h-fit p-6 lg:mt-6">
+      <div role="status" aria-live={playing ? 'off' : 'polite'} className="sheet h-fit p-6 lg:mt-6">
         <p className="label">Branch {active + 1} of {ontologyBranches.length}</p>
         <p className="h-title mt-1 font-display">{branch.title}</p>
         <p className="mt-3 text-ink-2">{branch.body}</p>

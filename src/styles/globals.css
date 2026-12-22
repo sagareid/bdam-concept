@@ -1,13 +1,14 @@
-/* Hallmark · shape: scroll story, ten sections set by the spec (no draw) · genre: editorial · theme: Studio (deal 2/3, seed cleared-rights-aware-brand-dam-9646·64ae6cee·2026-12-20·r0) · job: hire · draw: none
- * hero: split, headline and actions left, the rights graph drawing in right · nav: edge-aligned, name and one action · footer: disclaimer and numbered sources · imagery: none (SVG diagrams and garment silhouettes; spec bans photography) · signature: the rights-aware search that hides blocked assets and says why
- * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the spec fixes ten sections and far more than 450 words; kept every section, moved detail behind expanders (problems, needs, tools) and kept one orange fill */
+/* Theme: direction.md, premium athletic minimalism. Tokens in tokens.css. */
 @import "tailwindcss";
+@source not "../../docs";
+@source not "../../cleared";
+@source not "../../*.md";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./tokens.css";
-@import "@fontsource-variable/geist";
-@import "@fontsource/hedvig-letters-serif/latin-400.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/inter-tight/latin-600.css";
+@import "@fontsource/inter-tight/latin-700.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -67,11 +68,12 @@
 
 @layer base {
   html, body { overflow-x: clip; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; scrollbar-color: var(--color-muted) var(--color-paper); }
-  body { font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
-  ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; scrollbar-color: var(--color-graphite) var(--color-paper); }
+  body { font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); background: var(--color-paper); color: var(--color-ink); }
+  ::selection { background: color-mix(in oklab, var(--color-accent) 18%, transparent); color: var(--color-ink); }
   :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; color: var(--color-ink); }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; color: var(--color-ink); }
+  h3, h4 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
   p { text-wrap: pretty; }
   .num { font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) {
@@ -80,90 +82,71 @@
   }
 }
 
-/* Studio components (docs/spec/theme.md § Surfaces and controls) */
+/* Direction components */
 @layer components {
   .container-page { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 
+  /* Full-bleed bands: paper, stone, ink. */
   .band { padding-block: var(--section-gap); }
   .band-paper { background: var(--color-paper); color: var(--color-ink); }
-  .band-paper-2 { background: var(--color-paper-2); color: var(--color-ink); }
+  .band-stone { background: var(--color-stone); color: var(--color-ink); }
   .band-ink { background: var(--color-band); color: var(--color-on-band); }
-  .band-ink h1, .band-ink h2, .band-ink h3 { color: var(--color-on-band); }
-  .band-ink .text-muted, .band-ink .muted { color: var(--color-on-band-muted); }
+  .band-ink h1, .band-ink h2, .band-ink h3, .band-ink h4 { color: var(--color-on-band); }
+  .band-ink .text-muted, .band-ink .muted, .band-ink .label { color: var(--color-on-band-muted); }
   .band-ink h2 { color: var(--color-on-band); }
   .band-ink .lead { color: var(--color-on-band); }
-  /* Paper cards set inside an ink band keep the page's dark text. */
+  .band-ink .card { background: transparent; border-color: var(--color-band-rule); color: var(--color-on-band); }
+  /* Panels set inside an ink band keep the page's text colours. */
   .band-ink .sheet, .band-ink .sheet h3, .band-ink .sheet h4 { color: var(--color-ink); }
   .band-ink .sheet .text-muted, .band-ink .sheet .label { color: var(--color-muted); }
 
-  /* Proof ground: dot grid, only on hero, nav and footer. */
-  .proof {
-    background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px);
-    background-size: 24px 24px;
-    mask-image: linear-gradient(to bottom, var(--color-ink) 70%, transparent);
-  }
-
-  .h-section { font-size: var(--text-section); max-width: 24ch; }
-  .h-display { font-size: var(--text-display); max-width: 18ch; line-height: 1; }
+  .h-hero { font-size: var(--text-display); max-width: 16ch; line-height: 1.05; }
+  .h-display { font-size: var(--text-display); max-width: 16ch; line-height: 1.05; }
+  .h-section { font-size: var(--text-section); max-width: 26ch; }
   .h-title { font-size: var(--text-title); line-height: 1.2; }
-  .lead { font-size: var(--text-lead); line-height: 1.45; max-width: 60ch; color: var(--color-ink-2); }
-  .label { font-size: 0.875rem; font-weight: 500; color: var(--color-muted); }
+  .lead { font-size: var(--text-lead); line-height: 1.5; max-width: 68ch; color: var(--color-ink); }
+  .label { font-size: 0.875rem; font-weight: 500; color: var(--color-graphite); }
   .prose-measure { max-width: 68ch; }
 
-  /* Crop marks on printed pieces. */
-  .crop { position: relative; --l: 8px; --o: 10px; }
-  .crop::before {
-    content: ""; position: absolute; inset: calc(-1 * var(--o)); pointer-events: none;
-    background:
-      linear-gradient(var(--color-mark), var(--color-mark)) 0 var(--o) / var(--l) 1px no-repeat,
-      linear-gradient(var(--color-mark), var(--color-mark)) var(--o) 0 / 1px var(--l) no-repeat,
-      linear-gradient(var(--color-mark), var(--color-mark)) 100% var(--o) / var(--l) 1px no-repeat,
-      linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--o)) 0 / 1px var(--l) no-repeat,
-      linear-gradient(var(--color-mark), var(--color-mark)) 0 calc(100% - var(--o)) / var(--l) 1px no-repeat,
-      linear-gradient(var(--color-mark), var(--color-mark)) var(--o) 100% / 1px var(--l) no-repeat,
-      linear-gradient(var(--color-mark), var(--color-mark)) 100% calc(100% - var(--o)) / var(--l) 1px no-repeat,
-      linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--o)) 100% / 1px var(--l) no-repeat;
-  }
-
-  .sheet { background: var(--color-paper-hi); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-sheet); }
-
+  /* Cards and panels: 12px radius, 1px mist border, no shadow. */
+  .sheet { background: var(--color-panel); border: 1px solid var(--color-mist); border-radius: var(--radius-card); }
   .card {
-    color: var(--color-ink); background: var(--color-paper-hi); border: 1px solid var(--color-rule); border-radius: var(--radius-card);
+    color: var(--color-ink); background: var(--color-panel); border: 1px solid var(--color-mist); border-radius: var(--radius-card);
     transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
   }
-  .card:hover { transform: translateY(-2px); border-color: var(--color-ink-2); }
+  .card:hover { border-color: var(--color-graphite); }
+  .card-alert { border-color: var(--color-accent); }
+  .stat-num { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--color-accent); font-variant-numeric: tabular-nums; }
 
   .set { border-top: 1px solid var(--color-ink); }
-  .set > * { border-bottom: 1px solid var(--color-rule); }
+  .set > * { border-bottom: 1px solid var(--color-mist); }
 
-  /* Printed controls. */
-  .btn {
+  /* Pills: primary is ink fill, outline is a 1px ring. */
+  .btn, .pill {
     position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
-    min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-ink); border-radius: 2px;
-    background: transparent; color: var(--color-ink); font-weight: 500; font-size: 0.9375rem; text-decoration: none; white-space: nowrap;
-    cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-ink); border-radius: 999px;
+    background: transparent; color: var(--color-ink); font-weight: 600; font-size: 0.9375rem; text-decoration: none; white-space: nowrap;
+    cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
   }
-  .btn::after { content: ""; position: absolute; inset: 2px; border: 1px solid var(--color-mark); border-radius: 1px; pointer-events: none; opacity: 0.5; }
-  .btn:hover { background: var(--color-paper-3); }
-  .btn:active { transform: translateY(1px); }
+  .btn:hover, .pill:hover { background: var(--color-stone); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-primary { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent-ink); }
-  .btn-primary:hover { background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink)); }
-  .btn-quiet { border-color: transparent; min-height: 40px; padding: 0 var(--space-sm); font-size: 0.875rem; color: var(--color-ink-2); }
-  .btn-quiet::after { display: none; }
-  .btn-quiet[aria-pressed="true"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
+  .btn-primary, .pill-solid { background: var(--color-primary-fill); color: var(--color-on-primary); border-color: var(--color-primary-fill); }
+  .btn-primary:hover, .pill-solid:hover { background: color-mix(in oklab, var(--color-primary-fill) 85%, var(--color-paper)); }
+  .pill-outline { background: transparent; }
+  .btn-quiet { border-color: transparent; min-height: 40px; padding: 0 var(--space-sm); font-size: 0.875rem; font-weight: 500; color: var(--color-ink); }
+  .btn-quiet[aria-pressed="true"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .btn-on-band { color: var(--color-on-band); border-color: var(--color-on-band); }
-  .btn-on-band::after { border-color: color-mix(in oklab, var(--color-on-band) 60%, transparent); }
   .btn-on-band:hover { background: color-mix(in oklab, var(--color-on-band) 10%, transparent); }
+  .btn-on-band.btn-primary, .band-ink .pill-solid { background: var(--color-on-band); color: var(--color-band); border-color: var(--color-on-band); }
 
   .guide { stroke: var(--color-accent); }
 
-  .badge { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs) var(--space-xs); border-radius: 2px; font-size: 0.8125rem; font-weight: 500; line-height: 1.5; }
+  .badge { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs) var(--space-xs); border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; }
   .badge-cleared { background: var(--color-cleared); color: var(--color-on-cleared); }
   .badge-blocked { background: var(--color-blocked); color: var(--color-on-blocked); }
   .badge-review { background: var(--color-review); color: var(--color-on-review); }
-  .tag { display: inline-flex; padding: var(--space-2xs) var(--space-sm); border: 1px solid var(--color-rule); border-radius: 2px; font-size: 0.8125rem; color: var(--color-ink-2); }
-  .band-ink .tag { border-color: color-mix(in oklab, var(--color-on-band) 30%, transparent); color: var(--color-on-band-muted); }
+  .tag { display: inline-flex; padding: var(--space-2xs) var(--space-sm); border: 1px solid var(--color-mist); border-radius: 999px; font-size: 0.8125rem; color: var(--color-ink); }
+  .band-ink .tag { border-color: var(--color-band-rule); color: var(--color-on-band-muted); }
 }
 
 @media print {

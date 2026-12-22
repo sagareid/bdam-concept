@@ -13,10 +13,36 @@ beforeAll(async () => {
 }, 120_000);
 
 describe('compiled CSS cascade', () => {
-  it('Studio muted and accent tokens are not overridden by shadcn mappings', () => {
+  it('direction muted and accent tokens are not overridden by shadcn mappings', () => {
     expect(css).not.toMatch(/--color-muted:\s*var\(--muted\)/);
     expect(css).not.toMatch(/--color-accent:\s*var\(--accent\)/);
-    expect(css).toMatch(/--color-accent:\s*oklch\(68% \.?0?\.172 50\)/);
+    expect(css).toMatch(/--color-accent:\s*#c8102e/i);
+  });
+
+  it('no gradients', () => {
+    expect(css).not.toMatch(/(linear|radial|conic)-gradient\(/);
+  });
+
+  it('no shadows except on focus', () => {
+    const rules = [...css.matchAll(/([^{}]+)\{([^{}]*box-shadow:[^{}]*)\}/g)];
+    const offenders = rules
+      .filter(([, sel, body]) => !/focus/.test(sel) && !/box-shadow:\s*(none|0 0 #0000|var\(--tw-inset-shadow\),\s*var\(--tw-inset-ring-shadow\),\s*var\(--tw-ring-offset-shadow\),\s*var\(--tw-ring-shadow\),\s*var\(--tw-shadow\))/.test(body))
+      .map(([, sel]) => sel.trim());
+    expect(offenders).toEqual([]);
+  });
+
+  it('no tracked capitals', () => {
+    // Built from parts so Tailwind's source scan doesn't generate the utility from this file.
+    expect(css).not.toMatch(new RegExp('text-transform:\\s*' + 'upper' + 'case'));
+  });
+
+  it('headings use Inter Tight, body uses Inter', () => {
+    expect(css).toMatch(/--font-display:\s*"Inter Tight"/);
+    expect(css).toMatch(/--font-body:\s*"Inter Variable"/);
+  });
+
+  it('cards use a 12px radius', () => {
+    expect(css).toMatch(/--radius-card:\s*12px/);
   });
 
   it('band button colours are opt-in, never applied to every button inside an ink band', () => {

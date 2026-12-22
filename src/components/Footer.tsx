@@ -4,7 +4,7 @@ import { ThemeToggle } from './ThemeToggle';
 
 export function Footer() {
   return (
-    <footer className="proof border-t border-rule bg-paper py-16" style={{ maskImage: 'none' }}>
+    <footer className="border-t border-mist bg-paper py-16">
       <div className="container-page grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="space-y-4 text-sm text-ink-2">
           <p className="font-display text-2xl text-ink">Sagar Eidnani</p>

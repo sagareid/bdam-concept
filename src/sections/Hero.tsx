@@ -4,7 +4,6 @@ import { HeroGraph } from './HeroGraph';
 export function Hero() {
   return (
     <section id="hero" aria-labelledby="hero-h" className="band-ink relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
-      <div className="proof pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="container-page relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div>
           <h1 id="hero-h" className="h-display">{headlines.hero}</h1>

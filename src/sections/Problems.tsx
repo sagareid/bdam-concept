@@ -4,7 +4,7 @@ import { headlines, problems } from '@/content';
 
 export function Problems() {
   return (
-    <Section id="problems" band="paper-2" headline={headlines.problems}>
+    <Section id="problems" band="stone" headline={headlines.problems}>
       <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {problems.map((p, i) => (
           <li key={p.title}>

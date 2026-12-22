@@ -3,7 +3,7 @@ import { m } from 'framer-motion';
 import { useMotionOK } from '@/hooks/useMotionOK';
 import { cn } from '@/lib/utils';
 
-export type Band = 'paper' | 'paper-2' | 'ink';
+export type Band = 'paper' | 'stone' | 'ink';
 
 interface Props {
   id: string;
