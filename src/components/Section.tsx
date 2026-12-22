@@ -12,10 +12,12 @@ interface Props {
   intro?: ReactNode;
   children?: ReactNode;
   className?: string;
+  /** Headline and intro in a sticky left column, children on the right (large screens). */
+  split?: boolean;
 }
 
 /** A full-bleed band with a sentence headline. Content fades up 24px once on entry. */
-export function Section({ id, band, headline, intro, children, className }: Props) {
+export function Section({ id, band, headline, intro, children, className, split }: Props) {
   const motionOK = useMotionOK();
   return (
     <section id={id} aria-labelledby={headline ? `${id}-h` : undefined} className={cn('band', `band-${band}`, className)}>
@@ -26,9 +28,21 @@ export function Section({ id, band, headline, intro, children, className }: Prop
         viewport={{ once: true, margin: '0px 0px -10% 0px' }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        {headline && <h2 id={`${id}-h`} className="h-section">{headline}</h2>}
-        {intro && <div className="lead mt-6">{intro}</div>}
-        {children}
+        {split ? (
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              {headline && <h2 id={`${id}-h`} className="h-section">{headline}</h2>}
+              {intro && <div className="lead mt-6">{intro}</div>}
+            </div>
+            <div>{children}</div>
+          </div>
+        ) : (
+          <>
+            {headline && <h2 id={`${id}-h`} className="h-section">{headline}</h2>}
+            {intro && <div className="lead mt-6">{intro}</div>}
+            {children}
+          </>
+        )}
       </m.div>
     </section>
   );
