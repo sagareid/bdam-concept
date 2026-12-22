@@ -70,6 +70,9 @@ describe('copy: CDN only, no assumed customer stack', () => {
   it('never names AWS, Kafka or Kubernetes', () => {
     expect(all).not.toMatch(/\bAWS\b|Kafka|Kubernetes/);
   });
+  it('never names Apigee, Datadog, Databricks, Contentful or SFCC', () => {
+    expect(all).not.toMatch(/Apigee|Datadog|Databricks|Contentful|SFCC/);
+  });
   it('rendered hero, layer and demo say CDN, not Scene7', async () => {
     const user = userEvent.setup();
     const { container: a } = render(<Hero />);

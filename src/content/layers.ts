@@ -45,7 +45,7 @@ export const layers: Layer[] = [
     owner: 'bDAM product and DAM librarian (model), Hyland (engine)', release: 'R1 minimal model, extended later',
   },
   {
-    id: 6, title: 'Access: MCP and APIs', short: 'Through Apigee, to every system.', does: 'Through Apigee.',
+    id: 6, title: 'Access: MCP and APIs', short: 'One governed way in to every system.', does: 'One governed way in to every system, through the team’s API layer.',
     components: ['ECE via MCP or API', 'Snowflake managed MCP (semantic views)', 'DocuSign Agreement Manager API for repeatable sync and DocuSign MCP for agent questions', 'The CDN and Figma via REST and events'],
     actions: ['Sync contract terms on a schedule through the API', 'Let an agent ask DocuSign about a term through MCP'],
     owner: 'Technology', release: 'R1',
@@ -53,13 +53,13 @@ export const layers: Layer[] = [
   },
   {
     id: 7, title: 'Systems of record', short: 'Nuxeo bDAM, DocuSign, SharePoint, Snowflake, the CDN.',
-    components: ['Nuxeo bDAM', 'DocuSign (signed contracts)', 'SharePoint via Hyland Content Federation Service', 'Snowflake and Databricks', 'The CDNs', 'Figma', 'Contentful/SFCC (placements)'],
+    components: ['Nuxeo bDAM', 'DocuSign (signed contracts)', 'SharePoint via Hyland Content Federation Service', 'Snowflake', 'The CDNs', 'Figma', 'Web and commerce platforms (placements)'],
     actions: ['Stay the record; the layer reads from and writes back to them'],
     owner: 'Each platform team', release: 'Existing',
   },
 ];
 
-export const observability = 'Observability: Datadog / Hyland Control Tower. Every agent run, tool call and approval is logged.';
+export const observability = 'Observability: Hyland Control Tower. Every agent run, tool call and approval is logged.';
 
 export const layerCaption = 'Hyland’s industry ontologies don’t cover retail, so the apparel model is ours to define. Hyland runs it, bDAM owns it.';
 

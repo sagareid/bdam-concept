@@ -64,7 +64,7 @@ describe('Layer stack', () => {
 
   it('shows the observability rail and the caption', () => {
     render(<Layer />);
-    expect(screen.getByText('Observability: Datadog / Hyland Control Tower. Every agent run, tool call and approval is logged.')).toBeInTheDocument();
+    expect(screen.getByText('Observability: Hyland Control Tower. Every agent run, tool call and approval is logged.')).toBeInTheDocument();
     expect(screen.getByText('Hyland’s industry ontologies don’t cover retail, so the apparel model is ours to define. Hyland runs it, bDAM owns it.')).toBeInTheDocument();
   });
 });
