@@ -1,4 +1,4 @@
-import { AI_NOTE, benefits, contact, DISCLAIMER, guardrailMetrics, headlines, hero, layers, plan90, problems, q1Cards, roadmap, sources, stats } from '@/content';
+import { AI_NOTE, benefits, contact, DISCLAIMER, expiryLoop, guardrailMetrics, headlines, hero, layers, plan90, problems, q1Cards, roadmap, sources, stats } from '@/content';
 
 /** A clean, print-friendly one-page view of the key points. */
 export function Summary() {
@@ -27,10 +27,11 @@ export function Summary() {
         {layers.map((l) => <li key={l.id}><strong className="text-ink">{l.title}.</strong> {l.short} Owner: {l.owner}. Release: {l.release}.</li>)}
       </ol>
 
-      <h2 className="mt-10 text-2xl">What ships in Q1</h2>
+      <h2 className="mt-10 text-2xl">What Q1 looks like</h2>
       <ul className="mt-3 list-disc space-y-1 pl-5 text-ink">
-        {q1Cards.map((c) => <li key={c.title}><strong className="text-ink">{c.title}.</strong> {c.flow ? `${c.flow.join(' → ')}. ` : ''}{c.body}</li>)}
+        {q1Cards.map((c) => <li key={c.title}><strong className="text-ink">{c.title}.</strong> {c.body}</li>)}
       </ul>
+      <p className="mt-3 text-ink">{expiryLoop.body}</p>
       <p className="mt-3 text-ink">{roadmap.map((r) => `${r.release} (${r.when}): ${r.items}`).join(' ')}</p>
 
       <h2 className="mt-10 text-2xl">How a pilot proves it</h2>

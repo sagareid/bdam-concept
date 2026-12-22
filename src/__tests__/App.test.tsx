@@ -23,7 +23,7 @@ describe('App', () => {
     window.history.replaceState(null, '', '/bdam-concept/?view=summary');
     render(<App />);
     expect(screen.getByRole('heading', { level: 2, name: 'The layer' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'What ships in Q1' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'What Q1 looks like' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Print or save as PDF' })).toBeInTheDocument();
   });
 

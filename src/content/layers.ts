@@ -24,13 +24,13 @@ export const layers: Layer[] = [
     id: 2, title: 'Agent orchestration', short: 'Routes requests and events to the right agent.', does: 'Routes requests and events to the right agent; manages state, retries and cost limits.',
     components: ['Hyland Enterprise Agent Mesh or an in-house orchestrator (decision at Day 60; see the legend in The gap)', 'Events from the source systems'],
     actions: ['Start the rights-expiry workflow when a contract ends', 'Send a search to the discovery agent'],
-    owner: 'bDAM with Technology', release: 'R1 (one workflow)',
+    owner: 'bDAM with Technology', release: 'R2, starting with the expiry loop',
   },
   {
     id: 3, title: 'Specialist agents', short: 'Rights expiry, ingestion, discovery, brand, performance, distribution.', does: 'Specialist agents, each with one job.',
-    components: ['Rights expiry (Q1)', 'Ingestion and curation', 'Discovery', 'Brand check', 'Performance insight', 'Distribution'],
+    components: ['Rights expiry (first, after Q1)', 'Ingestion and curation', 'Discovery', 'Brand check', 'Performance insight', 'Distribution'],
     actions: ['Propose metadata for a new upload', 'Find cleared assets', 'Flag top performers whose rights expire soon'],
-    owner: 'bDAM; performance insight offered to marketing analytics', release: 'R1–R3',
+    owner: 'bDAM; performance insight offered to marketing analytics', release: 'R2–R3',
   },
   {
     id: 4, title: 'Policy and approval', short: 'Deterministic rules outside the AI.', does: 'Deterministic rules outside the AI: rights, AI disclosure, per-user permissions.',

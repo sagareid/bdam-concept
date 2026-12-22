@@ -1,31 +1,46 @@
 import { ArrowRight } from 'lucide-react';
 import { Section } from '@/components/Section';
-import { contractRules, headlines, notDo, q1Cards, risks, roadmap } from '@/content';
+import { contractRules, expiryLoop, headlines, notDo, q1Cards, risks, roadmap } from '@/content';
 
 export function Q1Plan() {
   return (
     <Section id="q1" band="stone" headline={headlines.q1}>
       <ul aria-label="Ships in Q1" className="mt-12 grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {q1Cards.map((c) => (
+        {q1Cards.map((c, i) => (
           <li key={c.title} aria-label={c.title} className="card flex h-full flex-col gap-3 p-6">
             <div className="flex items-start justify-between gap-3">
-              <h3 className="h-title">{c.title}</h3>
+              <span data-n className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-paper">{i + 1}</span>
               <span className="tag shrink-0">Q1</span>
             </div>
-            {c.flow && (
-              <ol aria-label="The expiry loop" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm font-semibold text-ink">
-                {c.flow.map((f, i) => (
-                  <li key={f} className="flex items-center gap-1.5">
-                    <span>{f}</span>
-                    {i < c.flow!.length - 1 && <ArrowRight aria-hidden="true" className="size-4 text-graphite" strokeWidth={1.5} />}
-                  </li>
-                ))}
-              </ol>
-            )}
+            <h3 className="h-title">{c.title}</h3>
             <p className="text-ink">{c.body}</p>
           </li>
         ))}
       </ul>
+
+      <section aria-labelledby="loop-h" className="mt-8 rounded-[var(--radius-card)] border border-ink p-6 md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 id="loop-h" className="h-title">{expiryLoop.title}</h3>
+          <span className="tag">After Q1</span>
+        </div>
+        <p className="mt-3 max-w-[68ch] text-ink">{expiryLoop.body}</p>
+        <ol aria-label="The end-to-end expiry loop" className="mt-6 grid gap-3 md:grid-cols-5">
+          {expiryLoop.steps.map((st, i) => (
+            <li key={st.text} className="relative flex flex-col gap-2 rounded-[var(--radius-card)] bg-stone p-4">
+              <span className="text-sm font-semibold text-ink">{st.text}</span>
+              <span className="mt-auto flex items-center gap-1.5 text-xs text-graphite">
+                Uses
+                {st.from.map((n) => (
+                  <span key={n} className="grid size-5 place-items-center rounded-full border border-ink text-[0.6875rem] font-semibold text-ink">{n}</span>
+                ))}
+              </span>
+              {i < expiryLoop.steps.length - 1 && (
+                <ArrowRight aria-hidden="true" className="absolute -right-3 top-1/2 hidden size-4 -translate-y-1/2 text-graphite md:block" strokeWidth={1.5} />
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <aside aria-labelledby="rules-h" className="mt-8 grid gap-4 rounded-[var(--radius-card)] border border-band-rule bg-band p-6 text-on-band md:grid-cols-[12rem_minmax(0,1fr)] md:p-8">
         <h3 id="rules-h" className="h-title !text-on-band">{contractRules.title}</h3>

@@ -1,18 +1,28 @@
-// Section 6b: what ships in the first quarter. Copy is the brief's.
+// Section 6b: what Q1 looks like. Six building blocks; the end-to-end expiry loop comes after them.
 
-export interface Q1Card { title: string; body: string; flow?: string[] }
+export interface Q1Card { title: string; body: string }
 
 export const q1Cards: Q1Card[] = [
-  { title: 'Rights as required, structured fields', body: 'In Nuxeo: talent, markets, channels, expiry and AI-edit type, mandatory before “approved”. Consumer colorway names mapped to factory codes.' },
-  {
-    title: 'The rights-expiry loop, end to end',
-    flow: ['Contract terms from DocuSign', 'Minimal ECE ontology', 'Nuxeo assets', 'At expiry: CDN unpublish and purge'],
-    body: 'Under a Legal-approved policy; owners alerted 30, 14 and 7 days ahead. Extends the existing expiry workflow.',
-  },
-  { title: 'A lighter upload', body: '3 required fields at upload, AI-suggested tags confirmed by the librarian, and an agency delivery route into bDAM.' },
-  { title: 'Search that shows status', body: 'Facets for final, market, channel and AI-edited; duplicate “Final” folders cleaned up.' },
-  { title: 'Baselines for every metric', body: 'Every benefit metric below gets a measured starting point before anything ships.' },
+  { title: 'Baseline', body: 'Measure where every benefit metric starts today, before anything ships, so the pilot can show what changed.' },
+  { title: 'Understand the tech stack and build the apparel ontology', body: 'Map the systems bDAM depends on and how they connect. Then define a first ontology with the librarians: contract, asset, rendition, market, channel and AI edit.' },
+  { title: 'Rights and validity as structured feeds', body: 'Talent, markets, channels, validity dates and AI-edit type arrive as structured data from contracts, not free text, and are required before an asset is approved.' },
+  { title: 'SharePoint connectors', body: 'Bring files and contracts held in SharePoint to the policy and approval layers, so their terms count. They stay marked unverified until Legal confirms.' },
+  { title: 'Simpler uploads for librarians', body: '3 required fields at upload, AI-suggested tags the librarian confirms, and an agency delivery route.' },
+  { title: 'Faster search, with metrics', body: 'Facets for final, market, channel and AI-edited, duplicate “Final” folders cleaned up, and time to find an asset tracked against the baseline.' },
 ];
+
+/** The end-to-end loop the Q1 blocks feed. `from` lists the Q1 card numbers each step relies on. */
+export const expiryLoop = {
+  title: 'Building blocks for the expiry loop',
+  body: 'Each Q1 piece becomes a component of the end-to-end rights-expiry loop. The full loop is not a Q1 promise: it is ambitious, and the ontology has to be built first. It ships once its parts are proven.',
+  steps: [
+    { text: 'Contract terms as structured feeds', from: [3, 4] },
+    { text: 'Apparel ontology links contract, asset and market', from: [2] },
+    { text: 'Policy and approval decide what happens at expiry', from: [3, 4] },
+    { text: 'At expiry: CDN unpublish and purge, owners told', from: [2, 3] },
+    { text: 'Measured against the baseline', from: [1, 6] },
+  ],
+};
 
 export const contractRules = {
   title: 'Contract rules',
@@ -20,8 +30,8 @@ export const contractRules = {
 };
 
 export const roadmap: { release: string; when: string; items: string }[] = [
-  { release: 'R1', when: 'Q1', items: 'Rights-expiry loop, lighter upload, status search.' },
-  { release: 'R2', when: 'Next', items: 'Discovery and ingestion agents, SharePoint-to-bDAM workflow.' },
+  { release: 'R1', when: 'Q1', items: 'Baselines, apparel ontology v1, rights and validity feeds, SharePoint connectors, simpler upload, faster search.' },
+  { release: 'R2', when: 'Next', items: 'The end-to-end rights-expiry loop, then discovery and ingestion agents and the SharePoint-to-bDAM workflow.' },
   { release: 'R3', when: 'Later', items: 'Brand check and distribution agents; performance insight offered to marketing analytics.' },
 ];
 
