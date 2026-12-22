@@ -10,3 +10,4 @@ export * from './career';
 export * from './headlines';
 export * from './contact';
 export * from './layers';
+export * from './q1';

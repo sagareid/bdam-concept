@@ -10,6 +10,7 @@ import { Evidence } from '@/sections/Evidence';
 import { LawBand } from '@/sections/LawBand';
 import { Gap } from '@/sections/Gap';
 import { Layer } from '@/sections/Layer';
+import { Q1Plan } from '@/sections/Q1Plan';
 import { TryIt } from '@/sections/TryIt';
 import { Benefits } from '@/sections/Benefits';
 import { WhyMe } from '@/sections/WhyMe';
@@ -34,6 +35,7 @@ function FullPage() {
         <LawBand />
         <Gap />
         <Layer />
+        <Q1Plan />
         <TryIt />
         <Benefits />
         <WhyMe />
