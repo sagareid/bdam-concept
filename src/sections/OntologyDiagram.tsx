@@ -29,10 +29,11 @@ branchLinks.forEach((links, bi) => links.forEach((l) => branchOfEdge.set(edgeKey
 /** Animated ontology: the asset stays at the centre while each branch is drawn out from it in turn. It plays on its own; only pause stops it. */
 export function OntologyDiagram() {
   const motionOK = useMotionOK();
-    const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  // Loops by design (user decision 2026-12-22); under reduced motion it waits for Play.
+  const [playing, setPlaying] = useState(motionOK);
 
   useEffect(() => {
     if (!playing || !inView) return;

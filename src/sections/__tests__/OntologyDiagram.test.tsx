@@ -48,13 +48,22 @@ describe('OntologyDiagram', () => {
     expect(screen.getByRole('button', { name: 'Play animation' })).toBeInTheDocument();
   });
 
-  it('with reduced motion it still moves through the branches, without drawing', async () => {
+  it('loops: after the last branch it returns to the first', async () => {
+    vi.useFakeTimers();
+    render(<OntologyDiagram />);
+    await flush();
+    for (let i = 0; i < ontologyBranches.length; i++) await act(async () => { vi.advanceTimersByTime(4600); });
+    expect(panel()).toHaveTextContent(ontologyBranches[0].title);
+  });
+
+  it('with reduced motion it does not advance until the visitor presses play', async () => {
     media.reducedMotion = true;
     vi.useFakeTimers();
     render(<OntologyDiagram />);
     await flush();
-    await act(async () => { vi.advanceTimersByTime(4600); });
-    expect(panel()).toHaveTextContent(ontologyBranches[1].title);
+    await act(async () => { vi.advanceTimersByTime(10000); });
+    expect(panel()).toHaveTextContent('Talent and rights');
+    expect(screen.getByRole('button', { name: 'Play animation' })).toBeInTheDocument();
   });
 
   it('nothing in the diagram responds to hover, focus or click', async () => {

@@ -9,3 +9,4 @@ export * from './benefits';
 export * from './career';
 export * from './headlines';
 export * from './contact';
+export * from './layers';
