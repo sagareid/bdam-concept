@@ -11,7 +11,6 @@ export function BuildVsBuy() {
   return (
     <section aria-labelledby="bvb-h" className="sheet mt-16 p-6 md:p-10">
       <h3 id="bvb-h" className="h-title">{b.title}</h3>
-      <p className="label mt-1">Scored on the posting’s own criteria: value, feasibility, effort, risk.</p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {options.map((o) => (
           <div key={o.label} className={cn('rounded-[var(--radius-card)] border p-6', o.good ? 'border-ink' : 'border-mist')}>

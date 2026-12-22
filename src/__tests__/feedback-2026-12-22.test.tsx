@@ -105,3 +105,10 @@ describe('orchestration legend', () => {
     expect(legend.querySelector('a[href="#source-11"]')).not.toBeNull();
   });
 });
+
+describe('build or buy', () => {
+  it('has no "scored on the posting" line', () => {
+    const { container } = render(<Gap />);
+    expect(container.textContent).not.toMatch(/Scored on the posting/);
+  });
+});
