@@ -34,7 +34,7 @@ export function Summary() {
 
       <h2 className="mt-10 text-2xl">First 90 days</h2>
       <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-2">
-        {plan90.map((p) => <li key={p.day}><strong className="text-ink">Day {p.day}, {p.title.toLowerCase()}:</strong> {p.text}</li>)}
+        {plan90.map((p) => <li key={p.day}><strong className="text-ink">Day {p.day}, {p.title.toLowerCase()}:</strong> {p.points.join(' ')}</li>)}
       </ul>
 
       <h2 className="mt-10 text-2xl">Contact</h2>

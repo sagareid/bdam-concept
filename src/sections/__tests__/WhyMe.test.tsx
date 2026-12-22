@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, afterEach } from 'vitest';
 import { media } from '@/test/setup';
@@ -10,7 +10,7 @@ describe('Why me', () => {
   it('uses the new headline and lede', () => {
     render(<WhyMe />);
     expect(screen.getByRole('heading', { level: 2, name: 'Why I’m the right person to build this.' })).toBeInTheDocument();
-    expect(screen.getByText(/I've worked in each of them, and in marketing transformation, which is the blend a platform like this needs\./)).toBeInTheDocument();
+    expect(screen.getByText(/I’ve worked in each of them, and in marketing transformation, which is the blend a platform like this needs\./)).toBeInTheDocument();
   });
 
   it('shows four pillars in order, each with a role and three points', () => {
@@ -41,12 +41,16 @@ describe('Why me', () => {
     expect(screen.queryByText(/haven't owned/)).toBeNull();
   });
 
-  it('the needs matcher reveals evidence on click', async () => {
+  it('lists eight needs; opening one shows the skill, where shown and what it means for bDAM', async () => {
     const user = userEvent.setup();
     render(<WhyMe />);
-    const btn = screen.getByRole('button', { name: /AI-enabled discovery/ });
+    const list = screen.getByRole('list', { name: 'What the role needs' });
+    expect(within(list).getAllByRole('button')).toHaveLength(8);
+    const btn = within(list).getByRole('button', { name: /AI-enabled discovery/ });
     await user.click(btn);
     expect(btn).toHaveAttribute('aria-expanded', 'true');
+    const panel = document.getElementById(btn.getAttribute('aria-controls')!)!;
+    for (const t of ['The skill', 'Where I’ve shown it', 'What it means for bDAM']) expect(within(panel).getByText(t)).toBeInTheDocument();
   });
 
   it('shows the 90-day plan with titles, caption and full detail', () => {
@@ -55,7 +59,17 @@ describe('Why me', () => {
     const plan = screen.getByRole('list', { name: 'My first 90 days' });
     const heads = within(plan).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
     expect(heads).toEqual(['Day 30Discover and plan', 'Day 60Validate and pilot', 'Day 90Launch and scale']);
-    expect(within(plan).getByText(/run UAT with business users, respecting their time/)).toBeInTheDocument();
+    expect(within(plan).getByText('Then run UAT with business users, respecting their time.')).toBeInTheDocument();
+    expect(within(plan).getByText('Launch a pilot of the rights-expiry loop.')).toBeInTheDocument();
     expect(screen.getByText('Each release moves ahead only when it meets its agreed metrics and tolerance limits.')).toBeInTheDocument();
+  });
+
+  it('the 90-day line fills as the columns come into view, and is full under reduced motion', async () => {
+    const { container } = render(<WhyMe />);
+    const line = container.querySelector('[data-progress]')!;
+    await waitFor(() => expect(line).toHaveAttribute('data-progress', '1'));
+    media.reducedMotion = true;
+    const { container: c2 } = render(<WhyMe />);
+    expect(c2.querySelector('[data-progress]')).toHaveAttribute('data-progress', '1');
   });
 });

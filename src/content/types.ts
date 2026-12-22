@@ -16,5 +16,5 @@ export interface Capability { release: 'R1' | 'R2' | 'R3'; title: string; body: 
 export interface Benefit { metric: string; today: string; proof: string }
 export interface Pillar { title: string; role: string; points: string[] }
 export interface WhyStat { prefix?: string; value: number; suffix: string; label: string }
-export interface Need { need: string; evidence: string }
-export interface PlanStep { day: number; title: string; text: string }
+export interface Need { need: string; skill: string; shown: string[]; forBdam: string }
+export interface PlanStep { day: number; title: string; points: string[] }
