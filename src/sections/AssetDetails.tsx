@@ -26,17 +26,17 @@ export function AssetDetails({ result: r, context, hidden }: { result: Result; c
         <div className="space-y-2">
           <StatusBadge status={r.status} />
           <h3 className="h-title font-display">{r.title}</h3>
-          <p className="text-xs text-muted">{r.talent ? r.talent.name : 'No person in the image'}, from {r.source}</p>
-          {hidden && <p className="text-xs text-muted">Hidden from the rights-aware results.</p>}
+          <p className="text-xs text-graphite">{r.talent ? r.talent.name : 'No person in the image'}, from {r.source}</p>
+          {hidden && <p className="text-xs text-graphite">Hidden from the rights-aware results.</p>}
         </div>
       </div>
 
       <p className="border-l-2 border-accent pl-4 text-ink">{advice(r, context)}</p>
 
-      <div className="grid grid-cols-3 gap-3 border-y border-rule py-3 text-sm">
+      <div className="grid grid-cols-3 gap-3 border-y border-mist py-3 text-sm">
         <div><p className="label">Quadrant</p><p className="mt-0.5 font-medium text-ink">{q.label}</p></div>
-        <p className="text-ink-2"><span className="label block">Fit</span><span className="num text-ink">Brand fit {r.fit}</span></p>
-        <p className="text-ink-2"><span className="label block">Results</span><span className="num text-ink">Performance {r.perf}</span></p>
+        <p className="text-ink"><span className="label block">Fit</span><span className="num text-ink">Brand fit {r.fit}</span></p>
+        <p className="text-ink"><span className="label block">Results</span><span className="num text-ink">Performance {r.perf}</span></p>
       </div>
 
       <div>
@@ -65,7 +65,7 @@ export function AssetDetails({ result: r, context, hidden }: { result: Result; c
               <span className={cn('font-medium', c.pass ? 'text-cleared' : c.onFail === 'review' ? 'text-ink' : 'text-blocked')}>
                 {c.pass ? 'Pass' : c.onFail === 'review' ? 'Check' : 'Fail'}
               </span>
-              <span><span className="block font-medium text-ink">{c.rule}</span><span className="text-ink-2">{c.detail}</span></span>
+              <span><span className="block font-medium text-ink">{c.rule}</span><span className="text-ink">{c.detail}</span></span>
             </li>
           ))}
         </ol>
@@ -77,7 +77,7 @@ export function AssetDetails({ result: r, context, hidden }: { result: Result; c
           {r.checks.map((c) => (
             <li key={c.label} className="flex gap-2">
               <span className={c.pass ? 'text-cleared' : 'text-blocked'}>{c.pass ? 'Pass' : 'Fail'}</span>
-              <span className="text-ink-2">{c.label}</span>
+              <span className="text-ink">{c.label}</span>
             </li>
           ))}
         </ul>
@@ -88,9 +88,9 @@ export function AssetDetails({ result: r, context, hidden }: { result: Result; c
         <ul className="mt-2 space-y-1.5">
           {r.performance.map((p) => (
             <li key={p.market} className="grid grid-cols-[3rem_minmax(0,1fr)_2.5rem] items-center gap-2 text-sm">
-              <span className="text-ink-2">{p.market}</span>
+              <span className="text-ink">{p.market}</span>
               <span className="h-2 rounded-full bg-mist"><span className="block h-full rounded-full bg-ink" style={{ width: `${p.value}%` }} /></span>
-              <span className="num text-right text-ink-2">{p.value || 'n/a'}</span>
+              <span className="num text-right text-ink">{p.value || 'n/a'}</span>
             </li>
           ))}
         </ul>

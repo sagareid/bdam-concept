@@ -42,7 +42,7 @@ export function Timeline() {
             />
           ))}
         </div>
-        <p className="mt-2 hidden text-sm text-ink-2 lg:block">
+        <p className="mt-2 hidden text-sm text-ink lg:block">
           <span className="mr-4 inline-flex items-center gap-2"><span className="inline-block size-2.5 bg-ink" />Work</span>
           <span className="inline-flex items-center gap-2"><span className="inline-block size-2.5 bg-blocked" />Time lost: {lost} min</span>
         </p>
@@ -62,7 +62,7 @@ export function Timeline() {
                 <p className="num font-display text-xl font-semibold text-ink">{s.time}</p>
                 <p className={cn('label mt-1', s.lost && 'text-blocked')}>{s.minutes} min{s.lost ? ' lost' : ''}</p>
               </div>
-              <p className="text-ink-2">{s.text}</p>
+              <p className="text-ink">{s.text}</p>
             </li>
           );
         })}

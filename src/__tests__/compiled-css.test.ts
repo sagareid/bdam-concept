@@ -61,6 +61,6 @@ describe('compiled CSS cascade', () => {
 
   it('paper cards inside an ink band keep dark text', () => {
     expect(css).toMatch(/\.band-ink \.sheet[^{]*h3[^{]*\{[^}]*color:\s*var\(--color-ink\)/);
-    expect(css).toMatch(/\.band-ink \.sheet \.text-muted[^{]*\{[^}]*color:\s*var\(--color-muted\)/);
+    expect(css).toMatch(/\.band-ink \.sheet \.text-graphite[^{]*\{[^}]*color:\s*var\(--color-graphite\)/);
   });
 });

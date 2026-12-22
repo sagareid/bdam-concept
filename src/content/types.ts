@@ -12,7 +12,6 @@ export interface Tool { name: string; note?: string; strongAt: string; fallsShor
 export interface OntologyNode { id: string; label: string; definition: string; x: number; y: number; centre?: boolean }
 export interface OntologyEdge { from: string; to: string; label: string }
 export interface OntologyBranch { id: string; title: string; nodes: string[]; body: string }
-export interface Capability { release: 'R1' | 'R2' | 'R3'; title: string; body: string }
 export interface Benefit { metric: string; today: string; proof: string }
 export interface Pillar { title: string; role: string; points: string[] }
 export interface WhyStat { prefix?: string; value: number; suffix: string; label: string }

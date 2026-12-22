@@ -65,7 +65,7 @@ export function OntologyDiagram() {
             const t = byId[link.outTo];
             return (
               <g key={`${e.from}-${e.to}`} data-testid={`edge-${e.from}-${e.to}`} data-active={on}>
-                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} strokeWidth={1} style={{ stroke: 'var(--color-rule)', opacity: on ? 0 : 1, transition: 'opacity 300ms' }} />
+                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} strokeWidth={1} style={{ stroke: 'var(--color-mist)', opacity: on ? 0 : 1, transition: 'opacity 300ms' }} />
                 {on && (
                   <m.path
                     key={`draw-${active}`}
@@ -132,8 +132,8 @@ aria-hidden="true"
                     height={h}
                     rx={3}
                     style={{
-                      fill: centre ? 'var(--color-ink)' : 'var(--color-paper-hi)',
-                      stroke: centre || on ? 'var(--color-accent)' : 'var(--color-rule)',
+                      fill: centre ? 'var(--color-ink)' : 'var(--color-panel)',
+                      stroke: centre || on ? 'var(--color-accent)' : 'var(--color-mist)',
                       strokeWidth: centre ? 2.5 : on ? 2 : 1,
                       transition: 'fill 200ms, stroke 200ms',
                     }}
@@ -161,8 +161,8 @@ aria-hidden="true"
                 key={b.id}
                 aria-current={i === active ? 'step' : undefined}
                 className={cn(
-                  'relative overflow-hidden rounded-[3px] border px-3 py-2 text-sm transition-colors duration-200',
-                  i === active ? 'border-ink bg-ink text-paper' : 'border-rule text-muted',
+                  'relative overflow-hidden rounded-[var(--radius-card)] border px-3 py-2 text-sm transition-colors duration-200',
+                  i === active ? 'border-ink bg-ink text-paper' : 'border-mist text-graphite',
                 )}
               >
                 {b.title}
@@ -192,7 +192,7 @@ aria-hidden="true"
       <div role="status" aria-live={playing ? 'off' : 'polite'} className="sheet h-fit p-6 lg:mt-6">
         <p className="label">Branch {active + 1} of {ontologyBranches.length}</p>
         <p className="h-title mt-1 font-display">{branch.title}</p>
-        <p className="mt-3 text-ink-2">{branch.body}</p>
+        <p className="mt-3 text-ink">{branch.body}</p>
         <ol aria-label="Links from the asset" className="set mt-5 text-sm">
           {links.map((l) => (
             <li key={l.edge.label} className="py-2.5 text-ink">
@@ -204,7 +204,7 @@ aria-hidden="true"
           {['asset', ...branch.nodes].map((id) => (
             <div key={id}>
               <dt className="font-medium text-ink">{byId[id].label}</dt>
-              <dd className="text-ink-2">{byId[id].definition}</dd>
+              <dd className="text-ink">{byId[id].definition}</dd>
             </div>
           ))}
         </dl>

@@ -92,13 +92,13 @@
   .band-stone { background: var(--color-stone); color: var(--color-ink); }
   .band-ink { background: var(--color-band); color: var(--color-on-band); }
   .band-ink h1, .band-ink h2, .band-ink h3, .band-ink h4 { color: var(--color-on-band); }
-  .band-ink .text-muted, .band-ink .muted, .band-ink .label { color: var(--color-on-band-muted); }
+  .band-ink .text-graphite, .band-ink .muted, .band-ink .label { color: var(--color-on-band-muted); }
   .band-ink h2 { color: var(--color-on-band); }
   .band-ink .lead { color: var(--color-on-band); }
   .band-ink .card { background: transparent; border-color: var(--color-band-rule); color: var(--color-on-band); }
   /* Panels set inside an ink band keep the page's text colours. */
   .band-ink .sheet, .band-ink .sheet h3, .band-ink .sheet h4 { color: var(--color-ink); }
-  .band-ink .sheet .text-muted, .band-ink .sheet .label { color: var(--color-muted); }
+  .band-ink .sheet .text-graphite, .band-ink .sheet .label { color: var(--color-graphite); }
 
   .h-hero { font-size: var(--text-display); max-width: 16ch; line-height: 1.05; }
   .h-display { font-size: var(--text-display); max-width: 16ch; line-height: 1.05; }
@@ -203,10 +203,10 @@
 }
 
 @media print {
-  html, body { background: var(--color-paper-hi); }
+  html, body { background: var(--color-panel); }
   .summary { max-width: none; padding: 0; }
   .summary a { text-decoration: none; }
 }
 
 /* Transparent nav over the ink hero: band colours until the page scrolls. */
-.nav-over-band .text-ink, .nav-over-band .text-ink-2, .nav-over-band .text-muted, .nav-over-band .btn-quiet { color: var(--color-on-band); }
+.nav-over-band .text-ink, .nav-over-band .text-ink, .nav-over-band .text-graphite, .nav-over-band .btn-quiet { color: var(--color-on-band); }

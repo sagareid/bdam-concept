@@ -23,7 +23,7 @@ export const AssetTile = forwardRef<HTMLButtonElement, Props>(function AssetTile
       <span className="flex flex-1 flex-col gap-1.5 p-2.5">
         <StatusBadge status={result.status} />
         {best && <span className="text-xs font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">Best pick</span>}
-        <span className="text-xs text-ink-2">{result.reason ?? 'All checks pass'}</span>
+        <span className="text-xs text-ink">{result.reason ?? 'All checks pass'}</span>
       </span>
     </button>
   );

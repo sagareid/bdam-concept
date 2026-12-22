@@ -16,7 +16,7 @@ export function Nav({ active }: { active: string | null }) {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-[300] border-b transition-[background-color,border-color] duration-200',
-        solid ? 'border-rule bg-paper/95 backdrop-blur-sm' : 'nav-over-band border-transparent bg-transparent',
+        solid ? 'border-mist bg-paper/95 backdrop-blur-sm' : 'nav-over-band border-transparent bg-transparent',
       )}
     >
       <nav aria-label="Sections" className="container-page flex h-16 items-center gap-6">
@@ -28,7 +28,7 @@ export function Nav({ active }: { active: string | null }) {
                 href={`#${item.id}`}
                 aria-current={active === item.id ? 'location' : undefined}
                 className={cn(
-                  'text-sm text-ink-2 no-underline underline-offset-4 hover:text-ink hover:underline hover:decoration-accent',
+                  'text-sm text-ink no-underline underline-offset-4 hover:text-ink hover:underline hover:decoration-accent',
                   'aria-[current=location]:text-ink aria-[current=location]:underline aria-[current=location]:decoration-accent aria-[current=location]:decoration-2',
                 )}
               >

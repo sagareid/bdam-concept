@@ -39,7 +39,7 @@ export function TryIt() {
       <p className="tag mt-6">Synthetic demo data</p>
 
       <div className="sheet mt-8 text-ink">
-        <div className="flex items-center justify-between border-b border-rule px-5 py-3">
+        <div className="flex items-center justify-between border-b border-mist px-5 py-3">
           <p className="font-semibold">bDAM</p>
           <p className="label">Rights-aware</p>
         </div>
@@ -76,7 +76,7 @@ export function TryIt() {
               <dl className="mt-2 space-y-1 text-sm">
                 {chip.reads.map((r) => (
                   <div key={r.label} className="grid grid-cols-[4.75rem_minmax(0,1fr)] gap-2">
-                    <dt className="text-muted">{r.label}</dt><dd className="text-ink">{r.value}</dd>
+                    <dt className="text-graphite">{r.label}</dt><dd className="text-ink">{r.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -84,12 +84,12 @@ export function TryIt() {
             <li className="bg-paper p-4">
               <p className="label">Step 2</p>
               <p className="mt-1 font-medium">Found {sum.matched} matching assets</p>
-              <p className="mt-2 text-sm text-ink-2">Matched on product, colour and scene tags, the way any DAM search does.</p>
+              <p className="mt-2 text-sm text-ink">Matched on product, colour and scene tags, the way any DAM search does.</p>
             </li>
             <li className="bg-paper p-4">
               <p className="label">Step 3</p>
               <p className="mt-1 font-medium">Checked the rights on each</p>
-              <p className="mt-2 text-sm text-ink-2">Talent contract dates, markets and channels, then the AI-edit rules.</p>
+              <p className="mt-2 text-sm text-ink">Talent contract dates, markets and channels, then the AI-edit rules.</p>
               <p className="num mt-2 text-sm text-ink">{sum.cleared} cleared, {sum.review} need review, {sum.blocked} blocked</p>
             </li>
             <li className="bg-paper p-4">
@@ -97,12 +97,12 @@ export function TryIt() {
               {plain ? (
                 <>
                   <p className="mt-1 font-medium">Showed all {sum.matched}, as a plain search would</p>
-                  <p className="mt-2 text-sm text-ink-2">Blocked assets are mixed in. Without the rights layer, nothing would tell you which ones you can’t use.</p>
+                  <p className="mt-2 text-sm text-ink">Blocked assets are mixed in. Without the rights layer, nothing would tell you which ones you can’t use.</p>
                 </>
               ) : (
                 <>
                   <p className="mt-1 font-medium">Showed you {results.length}</p>
-                  <p className="mt-2 text-sm text-ink-2">Cleared first, then those a person must check.{sum.blockedReasons.length ? ' Hidden, and why:' : ' Nothing was hidden.'}</p>
+                  <p className="mt-2 text-sm text-ink">Cleared first, then those a person must check.{sum.blockedReasons.length ? ' Hidden, and why:' : ' Nothing was hidden.'}</p>
                   {sum.blockedReasons.length > 0 && (
                     <ul className="mt-1 space-y-0.5 text-sm text-ink">
                       {sum.blockedReasons.map((b) => <li key={b.reason}>{b.reason}{b.count > 1 ? `, ${b.count} assets` : ''}</li>)}
@@ -115,12 +115,12 @@ export function TryIt() {
 
 
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist pt-4">
             <label className="flex items-center gap-3 text-sm text-ink">
               <Switch checked={plain} onCheckedChange={setPlain} aria-label="Compare with a plain search" />
               Compare with a plain search
             </label>
-            <p className="text-sm text-ink-2" aria-live="polite">
+            <p className="text-sm text-ink" aria-live="polite">
               {results.length} results. Select one to see it on the matrix.
             </p>
           </div>
@@ -133,17 +133,17 @@ export function TryIt() {
             ))}
           </ul>
 
-          <div className="grid gap-10 border-t border-rule pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div className="grid gap-10 border-t border-mist pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <figure>
               <figcaption>
                 <p className="h-title font-display">Brand fit against performance</p>
-                <p className="mt-1 text-sm text-ink-2">Every asset that matched, blocked ones included, coloured by rights status. Top right and green is a best pick.</p>
+                <p className="mt-1 text-sm text-ink">Every asset that matched, blocked ones included, coloured by rights status. Top right and green is a best pick.</p>
               </figcaption>
               <ul aria-label="What the statuses mean" className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
             {legend.map((l) => (
               <li key={l.status} className="flex flex-col items-start gap-1.5">
                 <StatusBadge status={l.status} />
-                <span className="text-ink-2">{l.text}</span>
+                <span className="text-ink">{l.text}</span>
               </li>
             ))}
           </ul>

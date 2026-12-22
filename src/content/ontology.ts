@@ -1,6 +1,4 @@
-import type { OntologyNode, OntologyEdge, OntologyBranch, Capability } from './types';
-
-export const solutionIntro = 'Nuxeo stays the system of record. A knowledge graph sits beside it, fed by the surrounding systems. Every search, score and recommendation is computed from the links in that graph.';
+import type { OntologyNode, OntologyEdge, OntologyBranch } from './types';
 
 // Coordinates are in a 1000 x 660 viewBox; Asset sits at the centre and each branch radiates from it.
 export const ontologyNodes: OntologyNode[] = [
@@ -41,22 +39,3 @@ export const ontologyEdges: OntologyEdge[] = [
 ];
 
 export const ontologyCaption = "Performance and brand scores hang off placements and guideline versions, not off the asset, because an image doesn't have one performance or one score.";
-
-export const capabilities: Capability[] = [
-  { release: 'R1', title: 'Rights and AI provenance', body: "Hard rules. An asset that fails isn't returned for that market. Legal gets an audit view and expiry alerts." },
-  { release: 'R1', title: 'Findability', body: 'Search the way people think ("woman running, city, evening, black leggings") as well as by codes; results show final status and why. A metadata quality view for librarians.' },
-  { release: 'R2', title: 'Brand score', body: 'A checklist against a versioned brand guideline, with hard checks (logo, palette, colorway, AI disclosure) and judgment checks with written reasons for human review.' },
-  { release: 'R3', title: 'Creative intelligence', body: 'Performance from Snowflake attached to placements; learnings transfer by visual attribute; a learning from one market becomes a recommended test in another.' },
-];
-
-export const guardrails = ['Performance never overrides rights.', 'The brand score is never trained on performance.', 'Room is kept for untested creative.'];
-
-// Bottom (Sources) to top (Orchestration). `does` is the one line shown beside each layer.
-export const architecture: { layer: string; detail: string; does: string; assumption?: boolean }[] = [
-  { layer: 'Sources', detail: 'Figma, Nuxeo bDAM, Scene7, product feed, contracts, Snowflake', does: 'Feeds the graph from the systems teams already use; Nuxeo stays the system of record.' },
-  { layer: 'Knowledge graph', detail: '', does: 'Links every asset to its product, talent, contract, market, placement and guideline.' },
-  { layer: 'Enrichment', detail: '', does: 'AI reads each image and fills the gaps: tags, colorway, scene and a confidence for each.' },
-  { layer: 'Rules', detail: '', does: 'Applies rights, AI-disclosure and brand rules, so a failing asset is never returned for that market.' },
-  { layer: 'Interfaces', detail: 'Search, librarian view, legal audit, API and MCP for agents', does: 'Puts the answers where work happens: search, the librarian view, legal audit, and an API and MCP for agents.' },
-  { layer: 'Orchestration layer', detail: 'Design assumption', does: 'Coordinates agents and workflows across the layers, such as routing an expiring asset to legal before it runs.', assumption: true },
-];
