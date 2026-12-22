@@ -5,20 +5,20 @@ import { Nav } from '../Nav';
 describe('Nav', () => {
   it('nav marks current section with aria-current', () => {
     render(<Nav active="gap" />);
-    expect(screen.getByRole('link', { name: 'The gap' })).toHaveAttribute('aria-current', 'location');
+    expect(screen.getByRole('link', { name: 'The Gap' })).toHaveAttribute('aria-current', 'location');
     expect(screen.getByRole('link', { name: 'Evidence' })).not.toHaveAttribute('aria-current');
   });
 
   it('shows the name and concept label', () => {
     render(<Nav active={null} />);
-    expect(screen.getByRole('link', { name: 'Sagar Eidnani · bDAM concept' })).toHaveAttribute('href', '#top');
+    expect(screen.getByRole('link', { name: 'Sagar Eidnani · bDAM Concept' })).toHaveAttribute('href', '#top');
   });
 
   it('links to each section anchor and to the contact band', () => {
     render(<Nav active={null} />);
-    expect(screen.getByRole('link', { name: 'Try it' })).toHaveAttribute('href', '#try');
-    expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '#talk');
-    expect(screen.getByRole('link', { name: 'Q1 plan' })).toHaveAttribute('href', '#q1');
+    expect(screen.getByRole('link', { name: 'Try It' })).toHaveAttribute('href', '#try');
+    expect(screen.getByRole('link', { name: 'Get in Touch' })).toHaveAttribute('href', '#talk');
+    expect(screen.getByRole('link', { name: 'Q1 Plan' })).toHaveAttribute('href', '#q1');
   });
 });
 

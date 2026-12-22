@@ -38,7 +38,7 @@ export function Nav({ active }: { active: string | null }) {
           ))}
         </ul>
         <ThemeToggle className="ml-auto hidden sm:inline-flex lg:ml-0" />
-        <a href="#talk" className="btn btn-primary ml-auto min-h-10 sm:ml-0">Get in touch</a>
+        <a href="#talk" className="btn btn-primary ml-auto min-h-10 sm:ml-0">Get in Touch</a>
       </nav>
     </header>
   );

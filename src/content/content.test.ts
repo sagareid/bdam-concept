@@ -31,7 +31,7 @@ describe('content', () => {
   });
 
   it('nav matches the brief', () => {
-    expect(nav.map((n) => n.label)).toEqual(['The problem', 'Evidence', 'The gap', 'The layer', 'Q1 plan', 'Try it', 'Why me']);
+    expect(nav.map((n) => n.label)).toEqual(['The Problem', 'Evidence', 'The Gap', 'The Layer', 'Q1 Plan', 'Try It', 'Why Me?']);
     expect(nav.map((n) => n.id)).toEqual(['day', 'evidence', 'gap', 'layer', 'q1', 'try', 'why']);
   });
 

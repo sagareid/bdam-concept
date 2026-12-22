@@ -26,13 +26,13 @@ export const hero = {
 };
 
 export const nav: { id: SectionId; label: string }[] = [
-  { id: 'day', label: 'The problem' },
+  { id: 'day', label: 'The Problem' },
   { id: 'evidence', label: 'Evidence' },
-  { id: 'gap', label: 'The gap' },
-  { id: 'layer', label: 'The layer' },
-  { id: 'q1', label: 'Q1 plan' },
-  { id: 'try', label: 'Try it' },
-  { id: 'why', label: 'Why me' },
+  { id: 'gap', label: 'The Gap' },
+  { id: 'layer', label: 'The Layer' },
+  { id: 'q1', label: 'Q1 Plan' },
+  { id: 'try', label: 'Try It' },
+  { id: 'why', label: 'Why Me?' },
 ];
 
-export const navName = 'Sagar Eidnani · bDAM concept';
+export const navName = 'Sagar Eidnani · bDAM Concept';
