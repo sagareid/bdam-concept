@@ -3,6 +3,7 @@ import { Section } from '@/components/Section';
 import { SourceRef } from '@/components/SourceRef';
 import { gapCallout, headlines, tools } from '@/content';
 import { cn } from '@/lib/utils';
+import { BuildVsBuy } from './BuildVsBuy';
 
 export function Gap() {
   const [selected, setSelected] = useState(0);
@@ -37,8 +38,8 @@ export function Gap() {
               onClick={() => setSelected(i)}
               onKeyDown={(e) => move(e, i)}
               className={cn(
-                'card min-h-24 w-[70%] shrink-0 snap-start p-5 text-left font-display text-lg text-ink sm:w-auto',
-                i === selected && 'border-ink bg-paper-3 shadow-[inset_0_0_0_1px_var(--color-ink)]',
+                'card min-h-24 w-[70%] shrink-0 snap-start p-5 text-left font-display text-lg font-semibold text-ink sm:w-auto',
+                i === selected ? 'border-ink bg-panel' : 'bg-transparent',
               )}
             >
               {t.name}
@@ -47,20 +48,22 @@ export function Gap() {
         </div>
         <section aria-label={tool.name} aria-live="polite" className="sheet p-6 md:p-8">
           <h3 className="h-title">{tool.name}</h3>
+          {tool.note && <p className="label mt-1">{tool.note}</p>}
           <dl className="mt-6 space-y-5">
             <div>
               <dt className="label">Strong at</dt>
               <dd className="mt-1 text-ink">{tool.strongAt}</dd>
             </div>
             <div>
-              <dt className="label">Where it falls short</dt>
+              <dt className="label">Falls short</dt>
               <dd className="mt-1 text-ink">{tool.fallsShort}</dd>
             </div>
           </dl>
-          <p className="mt-6"><SourceRef id={11} text="Vendor product pages" /></p>
+          <p className="mt-6"><SourceRef id={tool.sourceId} /></p>
         </section>
       </div>
-      <p className="mt-16 max-w-[34ch] font-display text-[clamp(1.75rem,2vw+1rem,2.75rem)] leading-tight text-ink">{gapCallout}</p>
+      <p className="mt-16 max-w-[34ch] border-l-2 border-accent pl-6 font-display text-[clamp(1.75rem,2vw+1rem,2.5rem)] font-semibold leading-tight text-ink">{gapCallout}</p>
+      <BuildVsBuy />
     </Section>
   );
 }

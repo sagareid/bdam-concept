@@ -8,7 +8,7 @@ export interface Stat { value: number; suffix: string; label: string; attributio
 export interface Case { brand: string; when?: string; summary: string; sourceId: number; also?: number[] }
 export interface TimelineStep { time: string; minutes: number; lost: boolean; text: string }
 export interface Problem { title: string; description: string; whoItHits: string; whatItCosts: string }
-export interface Tool { name: string; strongAt: string; fallsShort: string }
+export interface Tool { name: string; note?: string; strongAt: string; fallsShort: string; sourceId: number }
 export interface OntologyNode { id: string; label: string; definition: string; x: number; y: number; centre?: boolean }
 export interface OntologyEdge { from: string; to: string; label: string }
 export interface OntologyBranch { id: string; title: string; nodes: string[]; body: string }
