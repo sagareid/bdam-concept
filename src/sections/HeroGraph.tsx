@@ -1,79 +1,76 @@
 import { useEffect, useState } from 'react';
-import { m } from 'framer-motion';
 import { DrawPath } from '@/components/DrawPath';
 import { useMotionOK } from '@/hooks/useMotionOK';
 
-// Product → Asset A → Talent → Contract → Market draws in, then Asset A clears and Asset B is blocked.
-const nodes = [
-  { id: 'product', label: 'Product', x: 40, y: 60 },
-  { id: 'assetA', label: 'Asset A', x: 200, y: 140 },
-  { id: 'talent', label: 'Talent', x: 360, y: 60 },
-  { id: 'contract', label: 'Contract', x: 360, y: 230 },
-  { id: 'market', label: 'Market', x: 200, y: 310 },
-  { id: 'assetB', label: 'Asset B', x: 40, y: 310 },
+// Plays once: links draw in, Asset A clears, Asset B's contract expires, then B is unpublished in Scene7.
+type NodeId = 'contract' | 'assetA' | 'assetB' | 'market' | 'scene7';
+const nodes: Record<NodeId, { label: string; x: number; y: number; w: number }> = {
+  contract: { label: 'Contract (DocuSign)', x: 0, y: 150, w: 168 },
+  assetA: { label: 'Asset A', x: 214, y: 50, w: 96 },
+  assetB: { label: 'Asset B', x: 214, y: 250, w: 96 },
+  market: { label: 'Market', x: 360, y: 150, w: 88 },
+  scene7: { label: 'Scene7', x: 360, y: 340, w: 88 },
+};
+const H = 40;
+const mid = (id: NodeId, side: 'l' | 'r' | 'b' | 't') => {
+  const n = nodes[id];
+  return side === 'l' ? [n.x, n.y + H / 2] : side === 'r' ? [n.x + n.w, n.y + H / 2] : side === 'b' ? [n.x + n.w / 2, n.y + H] : [n.x + n.w / 2, n.y];
+};
+const line = (a: number[], b: number[]) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+const links = [
+  line(mid('contract', 'r'), mid('assetA', 'l')),
+  line(mid('contract', 'r'), mid('assetB', 'l')),
+  line(mid('assetA', 'r'), mid('market', 'l')),
+  line(mid('assetB', 'r'), mid('market', 'l')),
 ];
-const at = (id: string) => nodes.find((n) => n.id === id)!;
-const chain = ['product', 'assetA', 'talent', 'contract', 'market'];
-const STEP = 0.45;
+const STEP = 0.35;
+type Phase = 0 | 1 | 2 | 3; // 0 drawing, 1 A cleared, 2 B expired, 3 B unpublished
 
 export function HeroGraph() {
   const motionOK = useMotionOK();
-  const [done, setDone] = useState(!motionOK);
+  const [phase, setPhase] = useState<Phase>(motionOK ? 0 : 3);
   useEffect(() => {
-    if (!motionOK) { setDone(true); return; }
-    const t = setTimeout(() => setDone(true), (chain.length - 1) * STEP * 1000 + 600);
-    return () => clearTimeout(t);
+    if (!motionOK) { setPhase(3); return; }
+    const base = links.length * STEP * 1000;
+    const ts = [setTimeout(() => setPhase(1), base + 200), setTimeout(() => setPhase(2), base + 1100), setTimeout(() => setPhase(3), base + 2200)];
+    return () => ts.forEach(clearTimeout);
   }, [motionOK]);
 
+  const fill = (id: NodeId) =>
+    id === 'assetA' && phase >= 1 ? 'var(--color-cleared)' : id === 'assetB' && phase >= 2 ? 'var(--color-blocked)' : 'var(--color-band)';
+  const ink = (id: NodeId) => ((id === 'assetA' && phase >= 1) || (id === 'assetB' && phase >= 2) ? '#FFFFFF' : 'var(--color-on-band)');
+  const show = (p: Phase) => ({ opacity: phase >= p ? 1 : 0, transition: 'opacity 400ms' });
+
   return (
-    <figure className="relative" aria-labelledby="hero-graph-caption">
-      <svg viewBox="0 0 440 370" className="h-auto w-full max-w-[520px] overflow-visible" role="img" aria-labelledby="hero-graph-title">
+    <figure className="relative">
+      <svg viewBox="-4 0 460 420" className="h-auto w-full max-w-[540px] overflow-visible" role="img" aria-labelledby="hero-graph-title">
         <title id="hero-graph-title">
-          Knowledge graph: Product links to Asset A, which features Talent, bound by a Contract that allows a Market. Asset A is cleared to 31 March. Asset B is blocked because its contract expired.
+          A contract in DocuSign governs Asset A and Asset B for a market. Asset A is cleared to 31 March. Asset B’s contract expired, so it is unpublished in Scene7 and the CDN is purged.
         </title>
-        {chain.slice(1).map((id, i) => {
-          const a = at(chain[i]);
-          const b = at(id);
+        {links.map((d, i) => (
+          <DrawPath key={d} d={d} stroke="var(--color-on-band-muted)" strokeWidth={1.25} fill="none" play delay={i * STEP} duration={STEP} />
+        ))}
+        {phase >= 3 && (
+          <DrawPath d={line(mid('assetB', 'b'), [mid('scene7', 'l')[0] - 6, mid('scene7', 'l')[1]])} stroke="var(--color-accent)" strokeWidth={1.5} fill="none" markerEnd="url(#hero-arrow)" play duration={0.5} />
+        )}
+        <defs>
+          <marker id="hero-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M0 0 L8 4 L0 8 z" fill="var(--color-accent)" />
+          </marker>
+        </defs>
+        {(Object.keys(nodes) as NodeId[]).map((id) => {
+          const n = nodes[id];
           return (
-            <DrawPath
-              key={id}
-              d={`M${a.x + 30} ${a.y + 18} L${b.x + 30} ${b.y + 18}`}
-              className="guide"
-              strokeWidth={1.5}
-              fill="none"
-              play={true}
-              delay={i * STEP}
-              duration={STEP}
-            />
-          );
-        })}
-        <DrawPath d={`M${at('assetB').x + 30} ${at('assetB').y + 18} L${at('market').x + 30} ${at('market').y + 18}`} stroke="currentColor" strokeOpacity={0.35} strokeDasharray="4 4" fill="none" play={true} delay={chain.length * STEP} duration={0.3} />
-        {nodes.map((n) => {
-          const state = done && n.id === 'assetA' ? 'cleared' : done && n.id === 'assetB' ? 'blocked' : 'idle';
-          return (
-            <g key={n.id} transform={`translate(${n.x} ${n.y})`}>
-              <m.rect
-                width={92}
-                height={36}
-                rx={2}
-                className="transition-colors duration-500"
-                style={{
-                  fill: state === 'cleared' ? 'var(--color-cleared)' : state === 'blocked' ? 'var(--color-blocked)' : 'var(--color-band)',
-                  stroke: 'color-mix(in oklab, var(--color-on-band) 45%, transparent)',
-                }}
-              />
-              <text x={12} y={23} fontSize={14} fontWeight={500} style={{ fill: state === 'cleared' ? 'var(--color-on-cleared)' : state === 'blocked' ? 'var(--color-on-blocked)' : 'var(--color-on-band)' }}>
-                {n.label}
-              </text>
+            <g key={id} transform={`translate(${n.x} ${n.y})`} style={id === 'scene7' ? show(3) : undefined}>
+              <rect width={n.w} height={H} rx={12} style={{ fill: fill(id), stroke: 'var(--color-band-rule)', transition: 'fill 500ms' }} />
+              <text x={14} y={25} fontSize={14} fontWeight={600} style={{ fill: ink(id), transition: 'fill 500ms' }}>{n.label}</text>
             </g>
           );
         })}
-        <g aria-hidden={!done} style={{ opacity: done ? 1 : 0, transition: 'opacity 400ms' }}>
-          <text x={at('assetA').x} y={at('assetA').y - 10} fontSize={13} style={{ fill: 'var(--color-on-band)' }}>Cleared to 31 Mar</text>
-          <text x={at('assetB').x} y={at('assetB').y + 58} fontSize={13} style={{ fill: 'var(--color-on-band)' }}>Blocked: contract expired</text>
-        </g>
+        <text x={nodes.assetA.x} y={nodes.assetA.y - 12} fontSize={13} style={{ fill: 'var(--color-on-band)', ...show(1) }}>Cleared to 31 Mar</text>
+        <text x={nodes.assetB.x} y={nodes.assetB.y - 12} fontSize={13} style={{ fill: 'var(--color-on-band)', ...show(2) }}>Contract expired</text>
+        <text x={nodes.scene7.x} y={nodes.scene7.y + H + 22} fontSize={13} style={{ fill: 'var(--color-on-band)', ...show(3) }}>Unpublished · CDN purged</text>
       </svg>
-      <figcaption id="hero-graph-caption" className="sr-only">Every asset carries its rights path, so search can say why it is cleared or blocked.</figcaption>
     </figure>
   );
 }

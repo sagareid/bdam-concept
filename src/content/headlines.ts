@@ -18,9 +18,11 @@ export const headlines: Record<SectionId, string> = {
 export const evidenceSubhead = 'Rights failures are being caught by outsiders, and AI is making them worse.';
 
 export const hero = {
-  subhead: 'An ontology layer for the brand DAM that links every image to its product, talent contract, markets, channels, AI edits, brand fit and performance, so search returns only assets that are approved and cleared, and shows why.',
   context: 'A product concept for the Senior Product Manager, Brand DAM role',
-  tags: ['Rights and AI provenance', 'Findability', 'Brand score', 'Creative intelligence'],
+  subhead: 'An agentic layer on the brand DAM, built on the Hyland platform bDAM already runs on. It links every image to its product, talent contract, markets, channels and AI edits, so search returns only cleared assets, and expired ones come down everywhere, on time.',
+  primary: { label: 'See the problem', href: '#day' },
+  secondary: { label: 'Explore the layers', href: '#layer' },
+  tags: ['Rights and AI provenance', 'Findability', 'Agentic workflows', 'Human approval where it matters'],
 };
 
 export const nav: { id: SectionId; label: string }[] = [
