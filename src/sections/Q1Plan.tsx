@@ -28,10 +28,10 @@ export function Q1Plan() {
           {expiryLoop.steps.map((st, i) => (
             <li key={st.text} className="relative flex flex-col gap-2 rounded-[var(--radius-card)] bg-stone p-4">
               <span className="text-sm font-semibold text-ink">{st.text}</span>
-              <span className="mt-auto flex items-center gap-1.5 text-xs text-graphite">
-                Uses
-                {st.from.map((n) => (
-                  <span key={n} className="grid size-5 place-items-center rounded-full border border-ink text-[0.6875rem] font-semibold text-ink">{n}</span>
+              <span className="mt-auto flex flex-wrap items-center gap-1.5 text-xs text-graphite">
+                <span>{st.layers.length > 1 ? 'Layers' : 'Layer'}</span>
+                {st.layers.map((n) => (
+                  <span key={n} data-ref className="grid size-5 place-items-center rounded-full border border-ink text-[0.6875rem] font-semibold text-ink">{n}</span>
                 ))}
               </span>
               {i < expiryLoop.steps.length - 1 && (

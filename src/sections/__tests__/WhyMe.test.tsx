@@ -58,9 +58,17 @@ describe('Why me', () => {
     render(<WhyMe />);
     const plan = screen.getByRole('list', { name: 'My first 90 days' });
     const heads = within(plan).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
-    expect(heads).toEqual(['Day 30Discover and plan', 'Day 60Validate and pilot', 'Day 90Launch and scale']);
-    expect(within(plan).getByText('Then run UAT with business users, respecting their time.')).toBeInTheDocument();
-    expect(within(plan).getByText('Launch a pilot of the rights-expiry loop.')).toBeInTheDocument();
+    expect(heads).toEqual(['Day 30Discover and plan', 'Day 60Validate and build the ontology', 'Day 90Pilot and launch search']);
+    const [, day60, day90] = [...plan.children].map((c) => c.textContent!);
+    const inOrder = (text: string, parts: string[]) => {
+      const at = parts.map((x) => text.indexOf(x));
+      expect(at).not.toContain(-1);
+      expect(at).toEqual([...at].sort((x, y) => x - y));
+    };
+    inOrder(day60, ['Validate the plan', 'Develop the apparel ontology', 'Upload the ontology to Hyland Nuxeo', 'Launch the SharePoint connectors']);
+    expect(day60).toMatch(/Agent Mesh or the in-house orchestrator can reach the legal contracts/);
+    expect(day60).not.toMatch(/pilot|UAT/i);
+    inOrder(day90, ['end-to-end content supply chain team', 'Run a pilot', 'Then run UAT', 'Launch to other users', 'next releases']);
     expect(screen.getByText('Each release moves ahead only when it meets its agreed metrics and tolerance limits.')).toBeInTheDocument();
   });
 

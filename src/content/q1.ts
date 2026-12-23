@@ -11,23 +11,23 @@ export const q1Cards: Q1Card[] = [
   { title: 'Faster search, with metrics', body: 'Facets for final, market, channel and AI-edited, duplicate “Final” folders cleaned up, and time to find an asset tracked against the baseline.' },
 ];
 
-/** The end-to-end loop the Q1 blocks feed. `from` lists the Q1 card numbers each step relies on. */
+/** The end-to-end loop the Q1 blocks feed. `layers` lists the North Star layers each step runs through, in order. */
 export const expiryLoop = {
   title: 'Building blocks for the expiry loop',
   body: 'Each Q1 piece becomes a component of the end-to-end rights-expiry loop. The full loop is not a Q1 promise: it is ambitious, and the ontology has to be built first. It ships once its parts are proven.',
   steps: [
-    { text: 'Contract terms as structured feeds', from: [3, 4] },
-    { text: 'Apparel ontology links contract, asset and market', from: [2] },
-    { text: 'Policy and approval decide what happens at expiry', from: [3, 4] },
-    { text: 'At expiry: CDN unpublish and purge, owners told', from: [2, 3] },
-    { text: 'Measured against the baseline', from: [1, 6] },
+    { text: 'Contract terms as structured feeds', layers: [7, 6, 5] },
+    { text: 'Apparel ontology links contract, asset and market', layers: [5] },
+    { text: 'Policy and approval decide what happens at expiry', layers: [3, 4] },
+    { text: 'At expiry: CDN unpublish and purge, owners told', layers: [2, 6, 1] },
+    { text: 'Measured against the baseline', layers: [1] },
   ],
 };
 
 export const roadmap: { release: string; when: string; items: string }[] = [
   { release: 'R1', when: 'Q1', items: 'Baselines, apparel ontology v1, rights and validity feeds, SharePoint connectors, simpler upload, faster search.' },
-  { release: 'R2', when: 'Next', items: 'The end-to-end rights-expiry loop, then discovery and ingestion agents and the SharePoint-to-bDAM workflow.' },
-  { release: 'R3', when: 'Later', items: 'Brand check and distribution agents; performance insight offered to marketing analytics.' },
+  { release: 'R2', when: 'Next', items: 'The SharePoint-to-bDAM upload workflow, plus discovery and ingestion agents, and decision agents: guardians that make sure work follows internal protocols and processes.' },
+  { release: 'R3', when: 'Later', items: 'The end-to-end rights-expiry loop, plus brand check, distribution and performance agents, with performance insight offered to marketing analytics.' },
 ];
 
 export const notDo = [

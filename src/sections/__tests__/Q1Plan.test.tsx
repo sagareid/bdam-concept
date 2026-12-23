@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
+import { layers } from '@/content';
 import { Q1Plan } from '../Q1Plan';
 
 describe('Q1 plan', () => {
@@ -33,11 +34,27 @@ describe('Q1 plan', () => {
     expect(screen.queryByText('The rights-expiry loop, end to end')).toBeNull();
   });
 
-  it('roadmap puts the end-to-end loop in R2, not R1', () => {
+  it('every expiry loop step shows the layers it runs through, in order', () => {
     render(<Q1Plan />);
-    const [r1, r2] = within(screen.getByRole('list', { name: 'Release roadmap' })).getAllByRole('listitem');
+    const steps = within(screen.getByRole('list', { name: 'The end-to-end expiry loop' })).getAllByRole('listitem');
+    const badges = (el: HTMLElement) => [...el.querySelectorAll('[data-ref]')].map((b) => b.textContent);
+    expect(steps[0]).toHaveTextContent('Contract terms as structured feeds');
+    expect(steps.map(badges)).toEqual([['7', '6', '5'], ['5'], ['3', '4'], ['2', '6', '1'], ['1']]);
+    for (const s of steps) expect(within(s).getByText(badges(s).length > 1 ? 'Layers' : 'Layer')).toBeInTheDocument();
+  });
+
+  it('roadmap: workflow and first agents in R2, end-to-end expiry loop in R3 only', () => {
+    render(<Q1Plan />);
+    const [r1, r2, r3] = within(screen.getByRole('list', { name: 'Release roadmap' })).getAllByRole('listitem');
     expect(r1.textContent).not.toMatch(/expiry loop/i);
-    expect(r2.textContent).toMatch(/expiry loop/i);
+    expect(r2.textContent).not.toMatch(/expiry loop/i);
+    for (const t of [/SharePoint-to-bDAM upload workflow/, /discovery/i, /ingestion/i, /decision agents.*guardians.*internal protocols and processes/i]) expect(r2.textContent).toMatch(t);
+    for (const t of [/end-to-end rights-expiry loop/i, /brand check/i, /distribution/i, /performance/i]) expect(r3.textContent).toMatch(t);
+    expect(JSON.stringify(layers) + r2.textContent).not.toMatch(/missing.feed/i);
+    expect(layers.find((l) => l.id === 3)!.actions.join()).toMatch(/internal protocols and processes/);
+    expect(layers.find((l) => l.id === 3)!.rule).toBe('Guardians check that the process is followed; layer 4 still makes the final rights and approval decision.');
+    expect(layers.find((l) => l.id === 2)!.release).toMatch(/expiry loop in R3/);
+    expect(layers.find((l) => l.id === 3)!.components.join()).not.toMatch(/first, after Q1/);
   });
 
   it('no contract rules strip; three-release roadmap, not-do and risks lists', () => {
