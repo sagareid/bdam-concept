@@ -1,11 +1,11 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import { Section } from '@/components/Section';
 import { creativeIntelligence as ci, expiryLoop, headlines, notDo, q1Cards, risks, roadmap } from '@/content';
 
 export function Q1Plan() {
   return (
     <Section id="q1" band="stone" headline={headlines.q1}>
-      <ul aria-label="Ships in Q1" className="mt-12 grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <ul aria-label="Ships in Q1" className="mt-12 grid auto-rows-fr gap-4 has-[details[open]]:auto-rows-auto md:grid-cols-2 lg:grid-cols-3">
         {q1Cards.map((c, i) => (
           <li key={c.title} aria-label={c.title} className="card flex h-full flex-col gap-3 p-6">
             <div className="flex items-start justify-between gap-3">
@@ -14,6 +14,17 @@ export function Q1Plan() {
             </div>
             <h3 className="h-title">{c.title}</h3>
             <p className="text-ink">{c.body}</p>
+            <details className="group mt-auto border-t border-mist pt-3">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                <span>User story</span>
+                <Plus aria-hidden="true" className="size-5 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" strokeWidth={1.5} />
+              </summary>
+              <p data-story className="mt-2 text-ink">{c.story.text}</p>
+              <p className="label mt-4">Acceptance criteria</p>
+              <ul aria-label="Acceptance criteria" className="mt-2 list-disc space-y-2 pl-5 text-sm text-ink">
+                {c.story.criteria.map((a) => <li key={a}>{a}</li>)}
+              </ul>
+            </details>
           </li>
         ))}
       </ul>

@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, it, expect } from 'vitest';
 import { layers } from '@/content';
 import { Q1Plan } from '../Q1Plan';
@@ -23,6 +24,22 @@ describe('Q1 plan', () => {
     });
     expect(cards[2].textContent).not.toMatch(/Nuxeo/);
     expect(cards[3].textContent).toMatch(/policy and approval/);
+  });
+
+  it('all six cards open to a user story with three acceptance criteria each', async () => {
+    const user = userEvent.setup();
+    render(<Q1Plan />);
+    const cards = within(screen.getByRole('list', { name: 'Ships in Q1' })).getAllByRole('listitem', { name: /./ });
+    const stories = cards.map((c) => c.querySelector('details'));
+    expect(stories.map(Boolean)).toEqual(Array(6).fill(true));
+    const who = ['bDAM product lead', 'DAM librarian', 'regional marketer', 'DAM librarian', 'agency producer', 'e-commerce content specialist'];
+    for (const [i, d] of stories.entries()) {
+      expect(d!.open).toBe(false);
+      await user.click(within(d!).getByText('User story'));
+      expect(d!.open).toBe(true);
+      expect(d!.querySelector('[data-story]')!.textContent).toMatch(new RegExp(`^As an? ${who[i]}, I want .+, so that .+\\.$`));
+      expect(within(within(d!).getByRole('list', { name: 'Acceptance criteria' })).getAllByRole('listitem')).toHaveLength(3);
+    }
   });
 
   it('says the cards are building blocks and the full expiry loop is not a Q1 promise', () => {
