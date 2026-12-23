@@ -9,7 +9,7 @@ export function OrchestrationLegend() {
       <p className="mt-3 max-w-[68ch] text-ink">{o.intro}</p>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {o.options.map((opt) => (
-          <div key={opt.name} className="rounded-[var(--radius-card)] bg-stone p-5">
+          <div key={opt.name} role="group" aria-label={opt.name} className="rounded-[var(--radius-card)] border border-ink bg-panel p-5">
             <p className="font-display text-lg font-semibold text-ink">{opt.name}</p>
             <p className="label">{opt.note}</p>
             <dl className="mt-4 space-y-3 text-sm">

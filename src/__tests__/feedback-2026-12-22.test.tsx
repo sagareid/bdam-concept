@@ -102,6 +102,9 @@ describe('orchestration legend', () => {
     expect(legend).toHaveTextContent('In-house orchestrator');
     for (const h of ['What it is', 'Why it fits', 'Trade-off']) expect(legend.textContent!.split(h).length - 1).toBe(2);
     expect(legend).toHaveTextContent('Day 60');
+    for (const name of ['Hyland Enterprise Agent Mesh', 'In-house orchestrator']) {
+      expect(within(legend).getByRole('group', { name })).toHaveClass('border', 'border-ink');
+    }
     expect(legend.querySelector('a[href="#source-11"]')).not.toBeNull();
   });
 });
